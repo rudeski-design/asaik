@@ -5,3 +5,14 @@
 
 /sw.js
   Cache-Control: no-cache
+
+/js/*
+  Cache-Control: no-cache
+
+/painel-adm
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+
+/painel-adm.html
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
