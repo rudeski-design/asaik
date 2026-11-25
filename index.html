@@ -135,6 +135,27 @@
     .tile .empty { font-size: .6rem; }
   }
   @media (max-width: 380px) { .brand img { height: 38px; } .btn { padding: .75rem 1.1rem; font-size: .8rem; } }
+
+html, body { height: 100%; }
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh; /* celular: desconta a barra do navegador */
+  display: flex;
+  flex-direction: column;
+}
+
+/* A área das visualizações cresce e empurra o rodapé para baixo */
+main, .view {
+  flex: 1 0 auto;
+}
+
+footer { flex-shrink: 0; }
+
+/* Espaçamento da Área de membros igual ao das outras páginas */
+#membros, .view-membros {
+  padding-bottom: 4rem;
+}
 </style>
 </head>
 <body>
