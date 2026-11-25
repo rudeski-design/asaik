@@ -12,7 +12,6 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 
 <script src="js/config.js"></script>
-  
 <script>
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js');
@@ -20,13 +19,7 @@
 </script>
 
 <style>
-  :root {
-    --ink: #141414;
-    --paper: #F6F3EE;
-    --stone: #E7E1D8;
-    --vermilion: #B3261E;
-    --muted: #5E5A55;
-  }
+  :root { --ink:#141414; --paper:#F6F3EE; --stone:#E7E1D8; --vermilion:#B3261E; --muted:#5E5A55; }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body { background: var(--paper); color: var(--ink); font-family: "Segoe UI", Tahoma, Helvetica, Arial, sans-serif; margin: 0; overflow-x: hidden; }
@@ -37,6 +30,7 @@
   .icon-sm { width: 22px; height: 22px; }
   .btn { display: inline-block; padding: 0.85rem 1.6rem; border: 1px solid var(--ink); color: var(--ink); text-decoration: none; transition: all .25s ease; background: transparent; cursor: pointer; font-size: 0.9rem; letter-spacing: 0.08em; text-transform: uppercase; font-family: inherit; }
   .btn:hover, .btn:focus-visible { background: var(--ink); color: var(--paper); outline: none; }
+  .btn:disabled { opacity: .6; cursor: wait; }
   .btn-solid { background: var(--vermilion); border-color: var(--vermilion); color: #fff; }
   .btn-solid:hover, .btn-solid:focus-visible { background: #8f1d17; border-color: #8f1d17; color: #fff; }
   .card { background: #fff; border: 1px solid var(--stone); padding: 2rem 1.5rem; }
@@ -49,7 +43,6 @@
   .placeholder { color: var(--vermilion); font-weight: 600; }
   .grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 1.5rem; }
 
-  /* SPLASH */
   #splash { position: fixed; inset: 0; z-index: 60; background: #0d0d0d url('https://images.unsplash.com/photo-1551241090-67de81d3541c?q=80&w=1209&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D') center/cover no-repeat; transition: opacity 1s ease, visibility 1s; }
   #splash::before { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.85)); }
   #splash.hide { opacity: 0; visibility: hidden; }
@@ -62,7 +55,6 @@
   #main { opacity: 0; transition: opacity 1s ease; }
   #main.show { opacity: 1; }
 
-  /* HEADER */
   header.site-header { position: sticky; top: 0; z-index: 40; background: rgba(246,243,238,.97); border-bottom: 1px solid var(--stone); }
   .header-inner { display: flex; align-items: center; justify-content: space-between; padding: .7rem 1.25rem; max-width: 1100px; margin: 0 auto; }
   .brand img { height: 46px; width: auto; }
@@ -72,7 +64,6 @@
   .burger { display: none; background: none; border: 1px solid var(--ink); width: 46px; height: 46px; cursor: pointer; color: var(--ink); align-items: center; justify-content: center; }
   .burger svg { width: 24px; height: 24px; stroke: currentColor; stroke-width: 1.8; fill: none; }
 
-  /* MENU MOBILE (desliza de cima para baixo) */
   #mobileMenu { position: fixed; inset: 0; z-index: 50; background: var(--ink); color: var(--paper); transform: translateY(-100%); transition: transform .5s cubic-bezier(.7,0,.2,1); visibility: hidden; display: flex; flex-direction: column; }
   #mobileMenu.open { transform: translateY(0); visibility: visible; }
   .mm-head { display: flex; justify-content: space-between; align-items: center; padding: .7rem 1.25rem; border-bottom: 1px solid #2c2c2c; }
@@ -86,19 +77,15 @@
   #mobileMenu a:hover, #mobileMenu a:focus-visible { color: #E9B7B2; outline: none; }
   .mm-foot { margin-top: auto; padding: 1.5rem; font-size: .85rem; color: #9d978e; text-align: center; }
 
-  /* HERO */
   .hero { min-height: 78vh; display: flex; align-items: center; }
   .hero h1 { font-size: clamp(2rem, 6vw, 3.4rem); line-height: 1.15; margin: 1rem 0 1.2rem; }
   .seal { width: 14px; height: 14px; background: var(--vermilion); display: inline-block; }
-
-  /* VIEWS */
   .view { display: none; }
   .view.active { display: block; }
 
-  /* FUNDADOR */
   .founder-hero { background: var(--ink); color: var(--paper); padding: 4.5rem 1.5rem; }
   .founder-hero h1 { font-size: clamp(2rem, 6vw, 3.2rem); margin: .8rem 0 .5rem; }
-  .founder-photo { width: 100%; max-width: 360px; aspect-ratio: 3/4; background: #2a2a2a; border: 1px dashed #5a5a5a; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #bdb7ad; text-align: center; padding: 1rem; font-size: .9rem; }
+  .founder-photo { width: 100%; max-width: 360px; aspect-ratio: 3/4; background: #2a2a2a; border: 1px dashed #5a5a5a; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #bdb7ad; text-align: center; padding: 1rem; font-size: .9rem; overflow: hidden; }
   .founder-grid { display: grid; grid-template-columns: 1fr; gap: 2.5rem; align-items: center; }
   .timeline { list-style: none; padding: 0; margin: 0; border-left: 2px solid var(--vermilion); }
   .timeline li { padding: 0 0 1.5rem 1.4rem; position: relative; }
@@ -106,7 +93,6 @@
   .timeline strong { display: block; color: var(--vermilion); font-family: Georgia, serif; margin-bottom: .2rem; }
   .prose p { line-height: 1.8; color: var(--muted); margin: 0 0 1.2rem; }
 
-  /* GALERIA 4x4 */
   .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
   .tile { position: relative; aspect-ratio: 1/1; background: var(--stone); overflow: hidden; border: 0; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; }
   .tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
@@ -119,33 +105,28 @@
   #lightbox img { max-width: 100%; max-height: 85vh; object-fit: contain; }
   #lightbox button { position: absolute; top: 1rem; right: 1rem; background: none; border: 1px solid #fff; color: #fff; width: 44px; height: 44px; cursor: pointer; }
 
-  /* MEMBROS */
-  .notice { border-left: 3px solid var(--vermilion); background: #fff; padding: 1rem 1.2rem; color: var(--muted); line-height: 1.6; margin: 0 0 2rem; max-width: 720px; }
+  .notice { border-left: 3px solid var(--vermilion); background: #fff; padding: 1rem 1.2rem; color: var(--muted); line-height: 1.6; margin: 0 0 1rem; max-width: 720px; }
   .form-card { background: #fff; border: 1px solid var(--stone); padding: 2rem 1.5rem; display: grid; grid-template-columns: 1fr; gap: 1.25rem; max-width: 720px; }
+  .form-card[hidden] { display: none; }
   .field { display: flex; flex-direction: column; gap: .4rem; }
   .field.full { grid-column: 1 / -1; }
   .field label { font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
   .field input, .field select, .field textarea { padding: .75rem .8rem; border: 1px solid #cfc7bb; background: #fff; font-family: inherit; font-size: 1rem; color: var(--ink); width: 100%; }
   .field input:focus, .field select:focus, .field textarea:focus { outline: 2px solid var(--vermilion); outline-offset: 1px; }
-  .form-card .btn { grid-column: 1 / -1; justify-self: start; cursor: pointer; }
+  .form-card .btn { justify-self: start; cursor: pointer; }
+  .consent { grid-column: 1 / -1; display: flex; gap: .6rem; align-items: flex-start; font-size: .9rem; color: var(--muted); line-height: 1.5; }
+  .consent input { margin-top: .25rem; width: 18px; height: 18px; flex-shrink: 0; }
   .form-ok { margin-top: 1.5rem; max-width: 720px; padding: 1rem 1.2rem; background: var(--ink); color: var(--paper); line-height: 1.6; }
-  .form-ok[hidden] { display: none; }
-  .field[hidden] { display: none; }
+  .form-err { max-width: 720px; margin: 1rem 0 0; padding: .9rem 1.2rem; border-left: 3px solid var(--vermilion); background: #fbeceb; color: #7a1a14; }
+  .form-ok[hidden], .form-err[hidden], .field[hidden] { display: none; }
+  .codigo-input { text-transform: uppercase; letter-spacing: .15em; font-family: Consolas, "Courier New", monospace; }
   @media (min-width: 720px) { .form-card { grid-template-columns: 1fr 1fr; } }
 
-  /* FOOTER */
   footer { background: var(--ink); color: #d9d4cc; padding: 2.5rem 1.5rem; font-size: .9rem; }
   footer a { color: #fff; }
 
-  /* RESPONSIVO */
-  @media (max-width: 860px) {
-    .desk-nav { display: none; }
-    .burger { display: flex; }
-  }
-  @media (min-width: 720px) {
-    .founder-grid { grid-template-columns: 1fr 1.2fr; }
-    .founder-grid.reverse { grid-template-columns: 1.2fr 1fr; }
-  }
+  @media (max-width: 860px) { .desk-nav { display: none; } .burger { display: flex; } }
+  @media (min-width: 720px) { .founder-grid { grid-template-columns: 1fr 1.2fr; } .founder-grid.reverse { grid-template-columns: 1.2fr 1fr; } }
   @media (max-width: 720px) {
     section { padding: 3.5rem 1.25rem; }
     .hero { min-height: 70vh; }
@@ -153,15 +134,11 @@
     .tile .empty span.lbl { display: none; }
     .tile .empty { font-size: .6rem; }
   }
-  @media (max-width: 380px) {
-    .brand img { height: 38px; }
-    .btn { padding: .75rem 1.1rem; font-size: .8rem; }
-  }
+  @media (max-width: 380px) { .brand img { height: 38px; } .btn { padding: .75rem 1.1rem; font-size: .8rem; } }
 </style>
 </head>
 <body>
 
-<!-- TELA DE APRESENTAÇÃO -->
 <div id="splash" role="dialog" aria-label="Apresentação">
   <div class="splash-content">
     <img class="splash-logo" src="assets/logo.png" alt="Logotipo ASAIK">
@@ -172,12 +149,9 @@
 
 <div id="main">
 
-  <!-- CABEÇALHO -->
   <header class="site-header">
     <div class="header-inner">
-      <a href="#inicio" class="brand" aria-label="ASAIK - início">
-        <img src="assets/logo.png" alt="ASAIK">
-      </a>
+      <a href="#inicio" class="brand" aria-label="ASAIK - início"><img src="assets/logo.png" alt="ASAIK"></a>
       <nav class="desk-nav" aria-label="Menu principal">
         <ul>
           <li><a href="#sobre">Sobre</a></li>
@@ -196,7 +170,6 @@
     </div>
   </header>
 
-  <!-- MENU MOBILE -->
   <div id="mobileMenu" role="dialog" aria-modal="true" aria-label="Menu">
     <div class="mm-head">
       <img src="assets/logo.png" alt="ASAIK" style="height:40px; width:auto; filter: invert(1);">
@@ -219,18 +192,16 @@
     <div class="mm-foot">Associação Sergipana de Aikido · Aracaju/SE</div>
   </div>
 
-  <!-- VISÃO: INÍCIO -->
+  <!-- INÍCIO -->
   <div class="view" id="view-home">
     <section id="inicio" class="hero">
       <div class="wrap">
         <span class="seal" aria-hidden="true"></span>
-        <h1>O caminho da harmonia, praticado em Sergipe</h1>
-        <p style="color: var(--muted); font-size: 1.05rem; line-height: 1.7; margin: 0 0 2rem; max-width: 640px;">
-          A ASAIK reúne praticantes de Aikido e promove o trabalho, os valores e a agenda de eventos da arte marcial no estado.
-        </p>
+        <h1 data-k="inicio.titulo">O caminho da harmonia, praticado em Sergipe</h1>
+        <p data-k="inicio.texto" style="color: var(--muted); font-size: 1.05rem; line-height: 1.7; margin: 0 0 2rem; max-width: 640px;">A ASAIK reúne praticantes de Aikido e promove o trabalho, os valores e a agenda de eventos da arte marcial no estado.</p>
         <div style="display:flex; gap: 1rem; flex-wrap: wrap;">
-          <a class="btn btn-solid" href="#contato">Quero conhecer</a>
-          <a class="btn" href="#eventos">Ver eventos</a>
+          <a class="btn btn-solid" href="#contato" data-k="inicio.botaoPrincipal">Quero conhecer</a>
+          <a class="btn" href="#eventos" data-k="inicio.botaoSecundario">Ver eventos</a>
         </div>
       </div>
     </section>
@@ -243,14 +214,8 @@
         </div>
         <div class="divider"></div>
         <div class="grid-cards" style="grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap: 2.5rem;">
-          <p style="line-height:1.8; color: var(--muted); margin:0;">
-            A Associação Sergipana de Aikido, ASAIK, dedica-se a difundir o Aikido no estado de Sergipe, preservando os fundamentos técnicos e filosóficos da arte.
-            <span class="placeholder">[COMPLETAR: ano de fundação, filiação a federação ou entidade nacional, história resumida]</span>
-          </p>
-          <p style="line-height:1.8; color: var(--muted); margin:0;">
-            Nosso foco é a formação de praticantes com disciplina, respeito e equilíbrio, tanto no dojo quanto no dia a dia.
-            <span class="placeholder">[COMPLETAR: missão, valores e diferenciais]</span>
-          </p>
+          <p data-k="sobre.p1" style="line-height:1.8; color: var(--muted); margin:0;">A Associação Sergipana de Aikido, ASAIK, dedica-se a difundir o Aikido no estado de Sergipe, preservando os fundamentos técnicos e filosóficos da arte.</p>
+          <p data-k="sobre.p2" style="line-height:1.8; color: var(--muted); margin:0;">Nosso foco é a formação de praticantes com disciplina, respeito e equilíbrio, tanto no dojo quanto no dia a dia.</p>
         </div>
       </div>
     </section>
@@ -262,24 +227,22 @@
           <h2>O que é o Aikido</h2>
         </div>
         <div class="divider"></div>
-        <p style="max-width: 720px; line-height: 1.8; color: var(--muted);">
-          O Aikido é uma arte marcial japonesa que utiliza o movimento circular, o equilíbrio e o aproveitamento da força do oponente. Não há competição: o objetivo é a construção do autocontrole e da harmonia.
-        </p>
+        <p data-k="aikido.texto" style="max-width: 720px; line-height: 1.8; color: var(--muted);">O Aikido é uma arte marcial japonesa que utiliza o movimento circular, o equilíbrio e o aproveitamento da força do oponente. Não há competição: o objetivo é a construção do autocontrole e da harmonia.</p>
         <div class="grid-cards" style="margin-top: 2.5rem;">
           <div class="card">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--ink);"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"/><path d="M12 7a5 5 0 0 1 0 10 2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 0 0-5z"/></svg>
-            <h3 style="font-size:1.15rem; margin: 1rem 0 .5rem;">Equilíbrio</h3>
-            <p style="color: var(--muted); line-height:1.6; margin:0;">Trabalho de postura, centro e movimento fluido.</p>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"/><path d="M12 7a5 5 0 0 1 0 10 2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 0 0-5z"/></svg>
+            <h3 data-k="aikido.cards.0.titulo" style="font-size:1.15rem; margin: 1rem 0 .5rem;">Equilíbrio</h3>
+            <p data-k="aikido.cards.0.texto" style="color: var(--muted); line-height:1.6; margin:0;">Trabalho de postura, centro e movimento fluido.</p>
           </div>
           <div class="card">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--ink);"><path d="M12 21c-4-3-7-6-7-10a7 7 0 0 1 14 0c0 4-3 7-7 10z"/><path d="M12 11v4"/></svg>
-            <h3 style="font-size:1.15rem; margin: 1rem 0 .5rem;">Respeito</h3>
-            <p style="color: var(--muted); line-height:1.6; margin:0;">Cortesia com parceiros, instrutores e o espaço do dojo.</p>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-4-3-7-6-7-10a7 7 0 0 1 14 0c0 4-3 7-7 10z"/><path d="M12 11v4"/></svg>
+            <h3 data-k="aikido.cards.1.titulo" style="font-size:1.15rem; margin: 1rem 0 .5rem;">Respeito</h3>
+            <p data-k="aikido.cards.1.texto" style="color: var(--muted); line-height:1.6; margin:0;">Cortesia com parceiros, instrutores e o espaço do dojo.</p>
           </div>
           <div class="card">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--ink);"><path d="M4 12h16"/><path d="M12 4v16"/><circle cx="12" cy="12" r="8"/></svg>
-            <h3 style="font-size:1.15rem; margin: 1rem 0 .5rem;">Harmonia</h3>
-            <p style="color: var(--muted); line-height:1.6; margin:0;">Conduzir conflitos com inteligência e serenidade.</p>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16"/><path d="M12 4v16"/><circle cx="12" cy="12" r="8"/></svg>
+            <h3 data-k="aikido.cards.2.titulo" style="font-size:1.15rem; margin: 1rem 0 .5rem;">Harmonia</h3>
+            <p data-k="aikido.cards.2.texto" style="color: var(--muted); line-height:1.6; margin:0;">Conduzir conflitos com inteligência e serenidade.</p>
           </div>
         </div>
       </div>
@@ -294,7 +257,7 @@
         <div class="divider"></div>
         <div style="overflow-x:auto;">
           <table style="width:100%; border-collapse: collapse; background:#fff; min-width: 480px;">
-            <caption style="text-align:left; padding: .5rem 0 1rem; color: var(--muted);">Grade semanal <span class="placeholder">[CONFIRMAR HORÁRIOS]</span></caption>
+            <caption style="text-align:left; padding: .5rem 0 1rem; color: var(--muted);">Grade semanal</caption>
             <thead>
               <tr style="background: var(--ink); color: var(--paper);">
                 <th scope="col" style="padding: .9rem; text-align:left;">Modalidade</th>
@@ -303,23 +266,13 @@
                 <th scope="col" style="padding: .9rem; text-align:left;">Nível</th>
               </tr>
             </thead>
-            <tbody>
-              <tr style="border-bottom: 1px solid var(--stone);">
-                <td style="padding: .9rem;">Aikido adulto</td>
-                <td style="padding: .9rem;">[DIAS]</td>
-                <td style="padding: .9rem;">[HORÁRIO]</td>
-                <td style="padding: .9rem;">Iniciante e avançado</td>
-              </tr>
-              <tr>
-                <td style="padding: .9rem;">Aikido infantil</td>
-                <td style="padding: .9rem;">[DIAS]</td>
-                <td style="padding: .9rem;">[HORÁRIO]</td>
-                <td style="padding: .9rem;">Crianças</td>
-              </tr>
+            <tbody id="s-aulas">
+              <tr style="border-bottom: 1px solid var(--stone);"><td style="padding: .9rem;">Aikido adulto</td><td style="padding: .9rem;">[DIAS]</td><td style="padding: .9rem;">[HORÁRIO]</td><td style="padding: .9rem;">Iniciante e avançado</td></tr>
+              <tr><td style="padding: .9rem;">Aikido infantil</td><td style="padding: .9rem;">[DIAS]</td><td style="padding: .9rem;">[HORÁRIO]</td><td style="padding: .9rem;">Crianças</td></tr>
             </tbody>
           </table>
         </div>
-        <p style="margin-top: 1.5rem; color: var(--muted);">Primeira aula experimental: <span class="placeholder">[CONDIÇÕES DA AULA EXPERIMENTAL]</span></p>
+        <p style="margin-top: 1.5rem; color: var(--muted);">Primeira aula experimental: <span data-k="aulas.experimental">[CONDIÇÕES DA AULA EXPERIMENTAL]</span></p>
       </div>
     </section>
 
@@ -330,19 +283,7 @@
           <h2>Eventos</h2>
         </div>
         <div class="divider"></div>
-        <div class="grid-cards">
-          <article class="card">
-            <p style="font-size:.8rem; letter-spacing:.1em; color: var(--vermilion); margin:0 0 .5rem; text-transform: uppercase;">[DATA]</p>
-            <h3 style="font-size:1.2rem; margin:0 0 .6rem;">[NOME DO EVENTO]</h3>
-            <p style="color: var(--muted); line-height:1.6; margin:0 0 1rem;">[Descrição breve: local, instrutores convidados e público]</p>
-            <a class="btn" href="#contato" style="font-size:.8rem;">Saber mais</a>
-          </article>
-          <article class="card">
-            <p style="font-size:.8rem; letter-spacing:.1em; color: var(--vermilion); margin:0 0 .5rem; text-transform: uppercase;">[DATA]</p>
-            <h3 style="font-size:1.2rem; margin:0 0 .6rem;">[NOME DO EVENTO]</h3>
-            <p style="color: var(--muted); line-height:1.6; margin:0 0 1rem;">[Descrição breve: local, instrutores convidados e público]</p>
-            <a class="btn" href="#contato" style="font-size:.8rem;">Saber mais</a>
-          </article>
+        <div class="grid-cards" id="s-eventos">
           <article class="card">
             <p style="font-size:.8rem; letter-spacing:.1em; color: var(--vermilion); margin:0 0 .5rem; text-transform: uppercase;">[DATA]</p>
             <h3 style="font-size:1.2rem; margin:0 0 .6rem;">[NOME DO EVENTO]</h3>
@@ -363,18 +304,18 @@
         <div class="grid-cards" style="gap: 2.5rem;">
           <div>
             <p style="line-height:1.8; color:#cfc9c0; margin:0 0 1.5rem;">Tire suas dúvidas, agende uma aula experimental ou entre em contato com a associação.</p>
-            <a class="btn btn-solid" href="https://wa.me/55000000000" target="_blank" rel="noopener" style="margin-bottom: 1.5rem;">Falar no WhatsApp</a>
+            <a class="btn btn-solid" id="s-whats" href="https://wa.me/55000000000" target="_blank" rel="noopener" style="margin-bottom: 1.5rem;">Falar no WhatsApp</a>
             <p style="margin: .5rem 0; color:#cfc9c0; display:flex; align-items:center; gap:.6rem;">
               <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
-              <span class="placeholder">[TELEFONE]</span>
+              <span data-k="contato.telefone">[TELEFONE]</span>
             </p>
             <p style="margin: .5rem 0; color:#cfc9c0; display:flex; align-items:center; gap:.6rem;">
               <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>
-              <span class="placeholder">[E-MAIL]</span>
+              <span data-k="contato.email">[E-MAIL]</span>
             </p>
             <p style="margin: .5rem 0; color:#cfc9c0; display:flex; align-items:center; gap:.6rem;">
               <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg>
-              <a href="https://instagram.com/[USUARIO]" target="_blank" rel="noopener">Instagram [@USUARIO]</a>
+              <a id="s-insta" href="https://instagram.com/" target="_blank" rel="noopener">Instagram [@USUARIO]</a>
             </p>
           </div>
           <div>
@@ -382,28 +323,28 @@
               <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
               Localização
             </p>
-            <p style="line-height:1.8; color:#cfc9c0; margin:0 0 1rem;"><a class="placeholder" href="https://www.google.com/maps/search/?api=1&amp;query=Associa%C3%A7%C3%A3o+Sergipana+de+Aikido+Aracaju+SE" target="_blank" rel="noopener" style="color:#E9B7B2;">[ENDEREÇO COMPLETO] - Aracaju/SE</a></p>
-            <p style="margin:0 0 1rem;"><a href="https://www.google.com/maps/search/?api=1&amp;query=Associa%C3%A7%C3%A3o+Sergipana+de+Aikido+Aracaju+SE" target="_blank" rel="noopener" style="color:#fff; text-decoration: underline;">Ver no Google Maps</a></p>
-            <p style="line-height:1.8; color:#cfc9c0; margin:0;">Dias e horários de atendimento: <span class="placeholder">[COMPLETAR]</span></p>
+            <p style="line-height:1.8; color:#cfc9c0; margin:0 0 1rem;"><a id="s-end" href="https://www.google.com/maps/search/?api=1&amp;query=Associa%C3%A7%C3%A3o+Sergipana+de+Aikido+Aracaju+SE" target="_blank" rel="noopener" style="color:#E9B7B2;">[ENDEREÇO COMPLETO] - Aracaju/SE</a></p>
+            <p style="margin:0 0 1rem;"><a id="s-mapa" href="https://www.google.com/maps/search/?api=1&amp;query=Associa%C3%A7%C3%A3o+Sergipana+de+Aikido+Aracaju+SE" target="_blank" rel="noopener" style="color:#fff; text-decoration: underline;">Ver no Google Maps</a></p>
+            <p style="line-height:1.8; color:#cfc9c0; margin:0;">Dias e horários de atendimento: <span data-k="contato.horario">[COMPLETAR]</span></p>
           </div>
         </div>
       </div>
     </section>
   </div>
 
-  <!-- VISÃO: FUNDADOR -->
+  <!-- FUNDADOR -->
   <div class="view" id="view-fundador">
     <section class="founder-hero">
       <div class="wrap founder-grid">
         <div>
           <span class="seal" aria-hidden="true"></span>
-          <h1>Morihei Ueshiba</h1>
-          <p style="color:#cfc9c0; font-size:1.05rem; line-height:1.7; margin:0;">O Fundador do Aikido, conhecido como O-Sensei, ou "grande mestre".</p>
+          <h1 data-k="fundador.nome">Morihei Ueshiba</h1>
+          <p data-k="fundador.subtitulo" style="color:#cfc9c0; font-size:1.05rem; line-height:1.7; margin:0;">O Fundador do Aikido, conhecido como O-Sensei, ou "grande mestre".</p>
         </div>
         <div style="display:flex; justify-content:center;">
-          <div class="founder-photo" role="img" aria-label="Espaço reservado para a fotografia do fundador">
+          <div class="founder-photo" id="s-fotoFund" role="img" aria-label="Fotografia do fundador">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" style="width:36px;height:36px;margin-bottom:.6rem;"><rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
-            <span><span class="placeholder">[FOTO DO FUNDADOR]</span><br>Substitua pela imagem em domínio público ou licenciada</span>
+            <span>Foto do fundador</span>
           </div>
         </div>
       </div>
@@ -416,17 +357,19 @@
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--vermilion);"><path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z"/><path d="M20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/></svg>
             <h2 style="font-size:1.8rem; margin:0;">Quem foi</h2>
           </div>
-          <p>Morihei Ueshiba nasceu em 14 de dezembro de 1883, em Tanabe, na província de Wakayama, no Japão. Desde jovem dedicou-se às artes marciais, buscando um caminho que unisse técnica, disciplina e espiritualidade.</p>
-          <p>Ele estudou o Daito-ryu Aiki-jujutsu com Sokaku Takeda, base técnica que mais tarde influenciaria profundamente o desenvolvimento do Aikido. Também se aproximou do movimento religioso Omoto-kyo, que marcou sua visão de paz e harmonia.</p>
-          <p>Ao longo de sua vida, transformou essa busca em uma prática voltada à harmonia e ao autocontrole. O nome "Aikido" passou a ser usado para designar esse caminho, em que o praticante busca conduzir o ataque, sem a intenção de ferir.</p>
-          <p>Faleceu em 26 de abril de 1969, em Iwama, onde havia estabelecido seu dojo e onde sua prática continua sendo lembrada.</p>
+          <div id="s-bio">
+            <p>Morihei Ueshiba nasceu em 14 de dezembro de 1883, em Tanabe, na província de Wakayama, no Japão. Desde jovem dedicou-se às artes marciais, buscando um caminho que unisse técnica, disciplina e espiritualidade.</p>
+            <p>Ele estudou o Daito-ryu Aiki-jujutsu com Sokaku Takeda, base técnica que mais tarde influenciaria profundamente o desenvolvimento do Aikido. Também se aproximou do movimento religioso Omoto-kyo, que marcou sua visão de paz e harmonia.</p>
+            <p>Ao longo de sua vida, transformou essa busca em uma prática voltada à harmonia e ao autocontrole. O nome "Aikido" passou a ser usado para designar esse caminho, em que o praticante busca conduzir o ataque, sem a intenção de ferir.</p>
+            <p>Faleceu em 26 de abril de 1969, em Iwama, onde havia estabelecido seu dojo e onde sua prática continua sendo lembrada.</p>
+          </div>
         </div>
         <div>
           <div class="section-head" style="margin-bottom:1.5rem;">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--vermilion);"><path d="M12 3v18"/><path d="M5 7h14"/><circle cx="12" cy="3" r="1"/></svg>
             <h2 style="font-size:1.8rem; margin:0;">Linha do tempo</h2>
           </div>
-          <ul class="timeline">
+          <ul class="timeline" id="s-timeline">
             <li><strong>1883</strong>Nascimento em Tanabe, Wakayama, Japão.</li>
             <li><strong>Juventude</strong>Início do contato com as artes marciais tradicionais.</li>
             <li><strong>Formação</strong>Estudo do Daito-ryu Aiki-jujutsu com Sokaku Takeda.</li>
@@ -445,17 +388,13 @@
           <h2>Legado</h2>
         </div>
         <div class="divider"></div>
-        <p style="max-width:720px; line-height:1.8; color:var(--muted);">
-          O legado de O-Sensei está na prática diária de milhares de praticantes ao redor do mundo. Na ASAIK, cada treino busca manter viva essa visão de harmonia, respeito e cuidado com o próximo. <span class="placeholder">[COMPLETAR: referências e fontes históricas revisadas pelo instrutor responsável]</span>
-        </p>
-        <div style="margin-top:2rem;">
-          <a class="btn" href="#aikido">Conhecer o Aikido</a>
-        </div>
+        <p data-k="fundador.legado" style="max-width:720px; line-height:1.8; color:var(--muted);">O legado de O-Sensei está na prática diária de milhares de praticantes ao redor do mundo. Na ASAIK, cada treino busca manter viva essa visão de harmonia, respeito e cuidado com o próximo.</p>
+        <div style="margin-top:2rem;"><a class="btn" href="#aikido">Conhecer o Aikido</a></div>
       </div>
     </section>
   </div>
 
-  <!-- VISÃO: GALERIA -->
+  <!-- GALERIA -->
   <div class="view" id="view-galeria">
     <section>
       <div class="wrap">
@@ -470,17 +409,31 @@
     </section>
   </div>
 
-  <!-- VISÃO: MEMBROS -->
+  <!-- MEMBROS -->
   <div class="view" id="view-membros">
     <section>
       <div class="wrap">
         <div class="section-head">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--vermilion);"><circle cx="9" cy="8" r="4"/><path d="M2 21c.8-3.6 3.6-6 7-6s6.2 2.4 7 6"/><path d="M16 4.5a4 4 0 0 1 0 7.5M22 21c-.5-2.4-1.8-4.3-3.6-5.4"/></svg>
-          <h2>Área de membros</h2>
+          <h2 data-k="membros.titulo">Área de membros</h2>
         </div>
         <div class="divider"></div>
-        <p class="notice">Esta página é destinada apenas a alunos da academia. Preencha seus dados para atualizar sua matrícula.</p>
-        <form id="matriculaForm" class="form-card">
+        <p class="notice" data-k="membros.aviso">Esta página é destinada apenas a alunos da academia.</p>
+        <p data-k="membros.texto" style="color:var(--muted); line-height:1.7; margin:0 0 2rem; max-width:720px;">Digite o código fornecido pelo administrador para liberar o formulário de matrícula.</p>
+
+        <!-- Etapa 1: código -->
+        <form id="codigoForm" class="form-card">
+          <div class="field full">
+            <label for="m-codigo">Código de acesso</label>
+            <input id="m-codigo" class="codigo-input" type="text" autocomplete="off" placeholder="XXXX-XXXX-XXXX" maxlength="14" required>
+          </div>
+          <button class="btn btn-solid" type="submit">Validar código</button>
+        </form>
+        <p id="codigoMsg" class="form-err" role="alert" hidden></p>
+
+        <!-- Etapa 2: cadastro -->
+        <form id="matriculaForm" class="form-card" hidden>
+          <p id="formModo" class="field full" style="margin:0; color:var(--muted);"></p>
           <div class="field full">
             <label for="m-nome">Nome completo</label>
             <input id="m-nome" name="nome" type="text" autocomplete="name" required>
@@ -493,37 +446,36 @@
             <label for="m-grad">Graduação</label>
             <select id="m-grad" name="graduacao" required>
               <option value="">Selecione</option>
-              <option value="Branca">Branca</option>
-              <option value="Amarela">Amarela</option>
-              <option value="Roxa">Roxa</option>
-              <option value="Verde">Verde</option>
-              <option value="Azul">Azul</option>
-              <option value="Marrom">Marrom</option>
-              <option value="Preta">Preta</option>
+              <option value="Branca">Branca</option><option value="Amarela">Amarela</option><option value="Roxa">Roxa</option>
+              <option value="Verde">Verde</option><option value="Azul">Azul</option><option value="Marrom">Marrom</option><option value="Preta">Preta</option>
             </select>
           </div>
           <div class="field" id="danField" hidden>
             <label for="m-dan">Grau dan</label>
             <select id="m-dan" name="dan" disabled>
               <option value="">Selecione o grau</option>
-              <option value="1º Dan">1º Dan</option>
-              <option value="2º Dan">2º Dan</option>
-              <option value="3º Dan">3º Dan</option>
-              <option value="4º Dan">4º Dan</option>
-              <option value="5º Dan">5º Dan</option>
+              <option value="1º Dan">1º Dan</option><option value="2º Dan">2º Dan</option><option value="3º Dan">3º Dan</option>
+              <option value="4º Dan">4º Dan</option><option value="5º Dan">5º Dan</option>
             </select>
           </div>
           <div class="field full">
             <label for="m-end">Endereço</label>
             <textarea id="m-end" name="endereco" rows="3" autocomplete="street-address" placeholder="Av/Rua/Travessa, Maria Auxiliadora, 100, Condomínio Morada do Sol, bloco A, Apto 303, Coroa do Meio, Aracaju, SE, Cep: 49036-090" required></textarea>
           </div>
-          <div class="field full">
+          <div class="field full" id="fotoField">
             <label for="m-foto">Foto 3x4 (opcional)</label>
             <div id="fotoPrev" style="width:100%; max-width:150px; aspect-ratio:3/4; background:#fff; border:1px dashed #cfc7bb; display:flex; align-items:center; justify-content:center; overflow:hidden; color:var(--muted); font-size:.8rem; text-align:center; padding:.5rem;">Sem foto</div>
             <input id="m-foto" name="foto" type="file" accept="image/jpeg,image/png,image/webp">
-            <p class="hint" style="margin:0; font-size:.8rem; color:var(--muted);">JPG, PNG ou WEBP, de preferência em fundo claro. Máximo de 5 MB.</p>
+            <p style="margin:0; font-size:.8rem; color:var(--muted);">JPG, PNG ou WEBP, de preferência em fundo claro. Máximo de 5 MB.</p>
           </div>
-          <button class="btn btn-solid" type="submit">Enviar cadastro</button>
+          <label class="consent">
+            <input type="checkbox" id="m-consent" required>
+            <span>Autorizo a ASAIK a armazenar meus dados (nome, telefone, endereço, graduação e foto) exclusivamente para a gestão da minha matrícula, conforme a LGPD. Posso pedir a correção ou exclusão a qualquer momento.</span>
+          </label>
+          <div class="field full" style="flex-direction:row; gap:.75rem; flex-wrap:wrap;">
+            <button class="btn btn-solid" id="enviarBtn" type="submit">Enviar cadastro</button>
+            <button class="btn" id="trocarCodigo" type="button">Cancelar</button>
+          </div>
         </form>
         <div id="matriculaOk" class="form-ok" role="status" hidden>Cadastro enviado com sucesso! Em breve a equipe da ASAIK entrará em contato.</div>
       </div>
@@ -532,17 +484,12 @@
 
   <footer>
     <div class="wrap" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
-      <div>
-        <strong style="font-family: Georgia, serif; letter-spacing:.1em; color:#fff;">ASAIK</strong><br>
-        Associação Sergipana de Aikido · Aracaju/SE
-      </div>
+      <div><strong style="font-family: Georgia, serif; letter-spacing:.1em; color:#fff;">ASAIK</strong><br>Associação Sergipana de Aikido · Aracaju/SE</div>
       <div style="font-size:.8rem;">© 2026 ASAIK. Todos os direitos reservados.</div>
     </div>
   </footer>
-
 </div>
 
-<!-- LIGHTBOX -->
 <div id="lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada">
   <button type="button" id="lbClose" aria-label="Fechar">X</button>
   <img id="lbImg" alt="">
@@ -550,62 +497,29 @@
 
 <script>
   (function () {
-    /* ===== Apresentação ===== */
-    var splash = document.getElementById('splash');
-    var main = document.getElementById('main');
-    var enterBtn = document.getElementById('enterBtn');
-    var entered = false;
+    var splash = document.getElementById('splash'), main = document.getElementById('main'), entered = false;
     function enter() {
       if (entered) return;
       entered = true;
-      if (window.location.hash) {
-        history.replaceState(null, '', window.location.pathname + window.location.search);
-      }
+      if (window.location.hash) history.replaceState(null, '', window.location.pathname + window.location.search);
       showView('home');
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-      splash.classList.add('hide');
-      main.classList.add('show');
+      splash.classList.add('hide'); main.classList.add('show');
       setTimeout(function () { splash.style.display = 'none'; }, 1000);
     }
-    enterBtn.addEventListener('click', enter);
-    document.addEventListener('keydown', function (e) {
-      if (!entered && (e.key === 'Enter' || e.key === ' ')) enter();
-    });
+    document.getElementById('enterBtn').addEventListener('click', enter);
+    document.addEventListener('keydown', function (e) { if (!entered && (e.key === 'Enter' || e.key === ' ')) enter(); });
     setTimeout(enter, 6000);
 
-    /* ===== Menu mobile ===== */
-    var menu = document.getElementById('mobileMenu');
-    var openBtn = document.getElementById('openMenu');
-    var closeBtn = document.getElementById('closeMenu');
-    function openMenu() {
-      menu.classList.add('open');
-      document.body.classList.add('lock');
-      openBtn.setAttribute('aria-expanded', 'true');
-      closeBtn.focus();
-    }
-    function closeMenu() {
-      menu.classList.remove('open');
-      document.body.classList.remove('lock');
-      openBtn.setAttribute('aria-expanded', 'false');
-    }
+    var menu = document.getElementById('mobileMenu'), openBtn = document.getElementById('openMenu'), closeBtn = document.getElementById('closeMenu');
+    function openMenu() { menu.classList.add('open'); document.body.classList.add('lock'); openBtn.setAttribute('aria-expanded', 'true'); closeBtn.focus(); }
+    function closeMenu() { menu.classList.remove('open'); document.body.classList.remove('lock'); openBtn.setAttribute('aria-expanded', 'false'); }
     openBtn.addEventListener('click', openMenu);
     closeBtn.addEventListener('click', closeMenu);
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') { closeMenu(); lb.classList.remove('open'); }
-    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeMenu(); lb.classList.remove('open'); } });
 
-    /* ===== Roteamento simples entre visões ===== */
-    var views = {
-      home: document.getElementById('view-home'),
-      fundador: document.getElementById('view-fundador'),
-      galeria: document.getElementById('view-galeria'),
-      membros: document.getElementById('view-membros')
-    };
-    function showView(name) {
-      Object.keys(views).forEach(function (k) {
-        views[k].classList.toggle('active', k === name);
-      });
-    }
+    var views = { home: 'view-home', fundador: 'view-fundador', galeria: 'view-galeria', membros: 'view-membros' };
+    function showView(name) { Object.keys(views).forEach(function (k) { document.getElementById(views[k]).classList.toggle('active', k === name); }); }
     function route() {
       var h = window.location.hash || '#inicio';
       closeMenu();
@@ -613,48 +527,30 @@
       if (h === '#/galeria') { showView('galeria'); window.scrollTo(0, 0); return; }
       if (h === '#/membros') { showView('membros'); window.scrollTo(0, 0); return; }
       showView('home');
-      var id = h.replace('#', '');
-      var target = document.getElementById(id);
-      if (target) { setTimeout(function () { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 30); }
-      else { window.scrollTo(0, 0); }
+      var target = document.getElementById(h.replace('#', ''));
+      if (target) setTimeout(function () { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 30);
+      else window.scrollTo(0, 0);
     }
     window.addEventListener('hashchange', route);
     showView('home');
-    if (window.location.hash && window.location.hash !== '#inicio') { route(); }
+    if (window.location.hash && window.location.hash !== '#inicio') route();
 
-    /* ===== Galeria 4x4 (dados prontos para integrar ao Supabase) ===== */
-    // Futuramente: substitua este array pelos registros retornados do Supabase.
-    // Cada item: { src: 'url da imagem', alt: 'descrição' }. Itens sem src exibem o espaço vazio.
-    var GALLERY = [
-      { src: '', alt: 'Foto 1' }, { src: '', alt: 'Foto 2' }, { src: '', alt: 'Foto 3' }, { src: '', alt: 'Foto 4' },
-      { src: '', alt: 'Foto 5' }, { src: '', alt: 'Foto 6' }, { src: '', alt: 'Foto 7' }, { src: '', alt: 'Foto 8' },
-      { src: '', alt: 'Foto 9' }, { src: '', alt: 'Foto 10' }, { src: '', alt: 'Foto 11' }, { src: '', alt: 'Foto 12' },
-      { src: '', alt: 'Foto 13' }, { src: '', alt: 'Foto 14' }, { src: '', alt: 'Foto 15' }, { src: '', alt: 'Foto 16' }
-    ];
-    var lb = document.getElementById('lightbox');
-    var lbImg = document.getElementById('lbImg');
+    /* Galeria: o js/site.js substitui pelos dados do Supabase */
+    var lb = document.getElementById('lightbox'), lbImg = document.getElementById('lbImg');
     document.getElementById('lbClose').addEventListener('click', function () { lb.classList.remove('open'); });
     lb.addEventListener('click', function (e) { if (e.target === lb) lb.classList.remove('open'); });
-
     function renderGallery(items) {
       var box = document.getElementById('gallery');
       box.innerHTML = '';
       items.slice(0, 16).forEach(function (item, i) {
         var btn = document.createElement('button');
-        btn.className = 'tile';
-        btn.type = 'button';
+        btn.className = 'tile'; btn.type = 'button';
         btn.setAttribute('aria-label', item.alt || ('Foto ' + (i + 1)));
         if (item.src) {
           var img = document.createElement('img');
-          img.src = item.src;
-          img.alt = item.alt || '';
-          img.loading = 'lazy';
+          img.src = item.src; img.alt = item.alt || ''; img.loading = 'lazy';
           btn.appendChild(img);
-          btn.addEventListener('click', function () {
-            lbImg.src = item.src;
-            lbImg.alt = item.alt || '';
-            lb.classList.add('open');
-          });
+          btn.addEventListener('click', function () { lbImg.src = item.src; lbImg.alt = item.alt || ''; lb.classList.add('open'); });
         } else {
           btn.innerHTML = '<span class="empty"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="12" cy="12" r="3.5"/></svg><span class="lbl">Foto ' + (i + 1) + '</span></span>';
           btn.disabled = true;
@@ -662,24 +558,22 @@
         box.appendChild(btn);
       });
     }
-    renderGallery(GALLERY);
+    window.ASAIK_renderGallery = renderGallery;
+    var vazia = [];
+    for (var g = 0; g < 16; g++) vazia.push({ src: '', alt: 'Foto ' + (g + 1) });
+    renderGallery(vazia);
 
-    /* ===== Graduação Preta: exibe o campo de grau dan ===== */
-    var gradSel = document.getElementById('m-grad');
-    var danField = document.getElementById('danField');
-    var danSel = document.getElementById('m-dan');
+    /* Graduação Preta: exibe o grau dan */
+    var gradSel = document.getElementById('m-grad'), danField = document.getElementById('danField'), danSel = document.getElementById('m-dan');
     function syncDan() {
       var preta = gradSel.value === 'Preta';
-      danField.hidden = !preta;
-      danSel.disabled = !preta;
-      danSel.required = preta;
+      danField.hidden = !preta; danSel.disabled = !preta; danSel.required = preta;
       if (!preta) danSel.value = '';
     }
     gradSel.addEventListener('change', syncDan);
 
-    /* ===== Pré-visualização da foto 3x4 ===== */
-    var fotoInput = document.getElementById('m-foto');
-    var fotoPrev = document.getElementById('fotoPrev');
+    /* Prévia da foto 3x4 */
+    var fotoInput = document.getElementById('m-foto'), fotoPrev = document.getElementById('fotoPrev');
     fotoInput.addEventListener('change', function () {
       var f = fotoInput.files && fotoInput.files[0];
       if (!f) { fotoPrev.textContent = 'Sem foto'; return; }
@@ -688,8 +582,7 @@
       reader.onload = function (ev) {
         fotoPrev.innerHTML = '';
         var img = document.createElement('img');
-        img.src = ev.target.result;
-        img.alt = 'Pré-visualização da foto 3x4';
+        img.src = ev.target.result; img.alt = 'Pré-visualização da foto 3x4';
         img.style.cssText = 'width:100%; height:100%; object-fit:cover;';
         fotoPrev.appendChild(img);
       };
@@ -698,19 +591,9 @@
     document.getElementById('matriculaForm').addEventListener('reset', function () {
       setTimeout(function () { syncDan(); fotoPrev.textContent = 'Sem foto'; }, 0);
     });
-
-    /* ===== Formulário de matrícula (prévia; gravação futura no Supabase) ===== */
-    var matriculaForm = document.getElementById('matriculaForm');
-    var matriculaOk = document.getElementById('matriculaOk');
-    matriculaForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (!matriculaForm.reportValidity()) return;
-      matriculaOk.hidden = false;
-      matriculaForm.reset();
-      matriculaOk.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    });
   })();
 </script>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/site.js"></script>
 </body>
 </html>
