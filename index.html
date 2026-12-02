@@ -158,18 +158,30 @@
 }
 
 /* ===== FAQ ===== */
-.faq { max-width: 800px; margin: 0 auto; padding: 64px 20px; }
-.faq h2 { text-align: center; margin-bottom: 32px; }
-.faq details { border-bottom: 1px solid rgba(0,0,0,.15); padding: 16px 0; }
+.faq-wrap { display: grid; grid-template-columns: 180px 1fr; gap: 2.5rem; align-items: start; }
+.faq-ilustra { width: 100%; max-width: 180px; color: var(--ink); }
+.faq-lista { display: grid; gap: .75rem; max-width: 760px; }
+.faq details { background: var(--paper); border: 1px solid var(--stone); }
+.faq details[open] { border-color: var(--vermilion); }
 .faq summary {
-  cursor: pointer; font-weight: 600; list-style: none;
-  display: flex; justify-content: space-between; gap: 16px;
+  min-height: 64px; padding: 0 1.25rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  font-family: Georgia, "Times New Roman", serif; font-size: 1.05rem; font-weight: 600; line-height: 1.3;
+  color: var(--ink); cursor: pointer; list-style: none;
 }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; font-size: 1.4rem; line-height: 1; transition: transform .2s; }
+.faq summary::after {
+  content: "+"; flex: 0 0 auto; color: var(--vermilion);
+  font-size: 1.5rem; line-height: 1; transition: transform .2s;
+}
 .faq details[open] summary::after { transform: rotate(45deg); }
-.faq details p { margin-top: 12px; line-height: 1.6; }
-.faq summary:focus-visible { outline: 2px solid var(--vermilion, #B3261E); outline-offset: 4px; }
+.faq summary:focus-visible { outline: 2px solid var(--vermilion); outline-offset: 2px; }
+.faq-resp { padding: 0 1.25rem 1.25rem; }
+.faq-resp p { margin: 0; color: var(--muted); line-height: 1.7; }
+@media (max-width: 720px) {
+  .faq-wrap { grid-template-columns: 1fr; gap: 1.5rem; }
+  .faq-ilustra { max-width: 120px; margin: 0 auto; }
+}
 
 /* ===== Botão voltar ao topo ===== */
 .to-top {
@@ -188,7 +200,6 @@
   html { scroll-behavior: auto; }
   .to-top, .faq summary::after { transition: none; }
 }
-  
 </style>
 </head>
 <body>
@@ -215,9 +226,8 @@
           <li><a href="#eventos">Eventos</a></li>
           <li><a href="#/galeria">Galeria</a></li>
           <li><a href="#/membros">Membros</a></li>
-          <li><a href="#contato">Contato</a></li>
           <li><a href="#faq">FAQ</a></li>
-
+          <li><a href="#contato">Contato</a></li>
         </ul>
       </nav>
       <button class="burger" id="openMenu" type="button" aria-label="Abrir menu" aria-controls="mobileMenu" aria-expanded="false">
@@ -242,6 +252,7 @@
         <li><a href="#eventos"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3.1-5.4 3.1 1.2-6L3.3 9.3l6.1-.7z"/></svg>Eventos</a></li>
         <li><a href="#/galeria"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 15l5-5 4 4 3-3 6 6"/></svg>Galeria</a></li>
         <li><a href="#/membros"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c.8-3.6 3.6-6 7-6s6.2 2.4 7 6"/><path d="M16 4.5a4 4 0 0 1 0 7.5M22 21c-.5-2.4-1.8-4.3-3.6-5.4"/></svg>Membros</a></li>
+        <li><a href="#faq"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7"/><circle cx="12" cy="17" r=".6"/></svg>FAQ</a></li>
         <li><a href="#contato"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Contato</a></li>
       </ul>
     </nav>
@@ -346,6 +357,47 @@
             <p style="color: var(--muted); line-height:1.6; margin:0 0 1rem;">[Descrição breve: local, instrutores convidados e público]</p>
             <a class="btn" href="#contato" style="font-size:.8rem;">Saber mais</a>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="faq" aria-labelledby="faq-titulo" style="background:#fff;">
+      <div class="wrap">
+        <div class="section-head">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--vermilion);"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7"/><circle cx="12" cy="17" r=".6"/></svg>
+          <h2 id="faq-titulo">Perguntas frequentes</h2>
+        </div>
+        <div class="divider"></div>
+
+        <div class="faq-wrap">
+          <svg class="faq-ilustra" viewBox="0 0 160 160" aria-hidden="true">
+            <circle cx="80" cy="80" r="74" fill="var(--paper)" stroke="var(--stone)" stroke-width="2"/>
+            <path d="M34 42h62a12 12 0 0 1 12 12v30a12 12 0 0 1-12 12H66l-18 16V96H34a12 12 0 0 1-12-12V54a12 12 0 0 1 12-12z" fill="var(--vermilion)"/>
+            <path d="M54 62a11 11 0 1 1 15 10.3c-2.6 1-4 2.8-4 5.7" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="65" cy="88" r="3.4" fill="#fff"/>
+            <path d="M100 78h28a10 10 0 0 1 10 10v20a10 10 0 0 1-10 10h-4v12l-14-12h-10a10 10 0 0 1-10-10V88a10 10 0 0 1 10-10z" fill="#fff" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M104 94h20M104 102h13" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+
+          <div class="faq-lista">
+            <details name="faq">
+              <summary>Preciso ter experiência para começar?</summary>
+              <div class="faq-resp"><p>Não. As aulas recebem iniciantes, e cada aluno evolui no seu ritmo.</p></div>
+            </details>
+            <details name="faq">
+              <summary>Qual roupa devo usar na primeira aula?</summary>
+              <div class="faq-resp"><p>Roupa confortável, como camiseta e calça de moletom. O kimono pode ser providenciado depois.</p></div>
+            </details>
+            <details name="faq">
+              <summary>Existe idade mínima?</summary>
+              <div class="faq-resp"><p>Consulte as turmas disponíveis para cada faixa etária.</p></div>
+            </details>
+            <details name="faq">
+              <summary>Posso fazer uma aula experimental?</summary>
+              <div class="faq-resp"><p>Sim. Entre em contato para agendar.</p></div>
+            </details>
+          </div>
         </div>
       </div>
     </section>
@@ -537,40 +589,15 @@
       </div>
     </section>
   </div>
-  
- <!-- FAQ -->
-  <section id="faq" class="faq" aria-labelledby="faq-titulo">
-  <h2 id="faq-titulo">Perguntas frequentes</h2>
 
-  <details>
-    <summary>Preciso ter experiência para começar?</summary>
-    <p>Não. As aulas recebem iniciantes, e cada aluno evolui no seu ritmo.</p>
-  </details>
+  <button id="toTop" class="to-top" type="button" aria-label="Voltar ao topo">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"
+         fill="none" stroke="currentColor" stroke-width="2.5"
+         stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 19V5M5 12l7-7 7 7"/>
+    </svg>
+  </button>
 
-  <details>
-    <summary>Qual roupa devo usar na primeira aula?</summary>
-    <p>Roupa confortável, como camiseta e calça de moletom. O kimono pode ser providenciado depois.</p>
-  </details>
-
-  <details>
-    <summary>Existe idade mínima?</summary>
-    <p>Consulte as turmas disponíveis para cada faixa etária.</p>
-  </details>
-
-  <details>
-    <summary>Posso fazer uma aula experimental?</summary>
-    <p>Sim. Entre em contato para agendar.</p>
-  </details>
-</section>
-
-<button id="toTop" class="to-top" type="button" aria-label="Voltar ao topo">
-  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"
-       fill="none" stroke="currentColor" stroke-width="2.5"
-       stroke-linecap="round" stroke-linejoin="round">
-    <path d="M12 19V5M5 12l7-7 7 7"/>
-  </svg>
-</button>
-  
   <footer>
     <div class="wrap" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
       <div><strong style="font-family: Georgia, serif; letter-spacing:.1em; color:#fff;">ASAIK</strong><br>Associação Sergipana de Aikido · Aracaju/SE</div>
@@ -680,12 +707,21 @@
     document.getElementById('matriculaForm').addEventListener('reset', function () {
       setTimeout(function () { syncDan(); fotoPrev.textContent = 'Sem foto'; }, 0);
     });
+
+    /* FAQ: abrir uma pergunta fecha as demais */
+    var faqItens = document.querySelectorAll('.faq details');
+    faqItens.forEach(function (d) {
+      d.addEventListener('toggle', function () {
+        if (!d.open) return;
+        faqItens.forEach(function (o) { if (o !== d) o.open = false; });
+      });
+    });
   })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/site.js"></script>
 
-<!-- COMO A SETA SE COMPORTA -->  
+<!-- Seta voltar ao topo: aparece ao descer e some 2 s após parar -->
 <script>
 (function () {
   var btn = document.getElementById('toTop');
@@ -694,12 +730,12 @@
 
   window.addEventListener('scroll', function () {
     var y = window.scrollY;
-    if (y > ultimoY && y > 300) btn.classList.add('show');      // descendo
-    else if (y <= 300) btn.classList.remove('show');            // perto do topo
+    if (y > ultimoY && y > 300) btn.classList.add('show');
+    else if (y <= 300) btn.classList.remove('show');
 
     ultimoY = y;
     clearTimeout(timer);
-    timer = setTimeout(function () {                            // parou de rolar
+    timer = setTimeout(function () {
       if (!btn.matches(':hover, :focus')) btn.classList.remove('show');
     }, 2000);
   }, { passive: true });
@@ -711,6 +747,6 @@
   });
 })();
 </script>
-  
+
 </body>
 </html>
