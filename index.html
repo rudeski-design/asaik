@@ -156,6 +156,38 @@
 #s-insta:focus-visible {
   color: #8f1d17;            /* cor ao passar o mouse ou focar pelo teclado */
 }
+
+/* ===== FAQ ===== */
+.faq { max-width: 800px; margin: 0 auto; padding: 64px 20px; }
+.faq h2 { text-align: center; margin-bottom: 32px; }
+.faq details { border-bottom: 1px solid rgba(0,0,0,.15); padding: 16px 0; }
+.faq summary {
+  cursor: pointer; font-weight: 600; list-style: none;
+  display: flex; justify-content: space-between; gap: 16px;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-size: 1.4rem; line-height: 1; transition: transform .2s; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { margin-top: 12px; line-height: 1.6; }
+.faq summary:focus-visible { outline: 2px solid var(--vermilion, #B3261E); outline-offset: 4px; }
+
+/* ===== Botão voltar ao topo ===== */
+.to-top {
+  position: fixed; right: 20px; bottom: 20px; z-index: 900;
+  width: 48px; height: 48px; border: 0; border-radius: 50%;
+  background: var(--vermilion, #B3261E); color: #fff; cursor: pointer;
+  display: grid; place-items: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,.25);
+  opacity: 0; visibility: hidden; transform: translateY(10px);
+  transition: opacity .3s, transform .3s, visibility .3s;
+}
+.to-top.show { opacity: 1; visibility: visible; transform: none; }
+.to-top:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .to-top, .faq summary::after { transition: none; }
+}
   
 </style>
 </head>
@@ -184,6 +216,8 @@
           <li><a href="#/galeria">Galeria</a></li>
           <li><a href="#/membros">Membros</a></li>
           <li><a href="#contato">Contato</a></li>
+          <li><a href="#faq">FAQ</a></li>
+
         </ul>
       </nav>
       <button class="burger" id="openMenu" type="button" aria-label="Abrir menu" aria-controls="mobileMenu" aria-expanded="false">
@@ -503,7 +537,40 @@
       </div>
     </section>
   </div>
+  
+ <!-- FAQ -->
+  <section id="faq" class="faq" aria-labelledby="faq-titulo">
+  <h2 id="faq-titulo">Perguntas frequentes</h2>
 
+  <details>
+    <summary>Preciso ter experiência para começar?</summary>
+    <p>Não. As aulas recebem iniciantes, e cada aluno evolui no seu ritmo.</p>
+  </details>
+
+  <details>
+    <summary>Qual roupa devo usar na primeira aula?</summary>
+    <p>Roupa confortável, como camiseta e calça de moletom. O kimono pode ser providenciado depois.</p>
+  </details>
+
+  <details>
+    <summary>Existe idade mínima?</summary>
+    <p>Consulte as turmas disponíveis para cada faixa etária.</p>
+  </details>
+
+  <details>
+    <summary>Posso fazer uma aula experimental?</summary>
+    <p>Sim. Entre em contato para agendar.</p>
+  </details>
+</section>
+
+<button id="toTop" class="to-top" type="button" aria-label="Voltar ao topo">
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"
+       fill="none" stroke="currentColor" stroke-width="2.5"
+       stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 19V5M5 12l7-7 7 7"/>
+  </svg>
+</button>
+  
   <footer>
     <div class="wrap" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
       <div><strong style="font-family: Georgia, serif; letter-spacing:.1em; color:#fff;">ASAIK</strong><br>Associação Sergipana de Aikido · Aracaju/SE</div>
@@ -617,5 +684,33 @@
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/site.js"></script>
+
+<!-- COMO A SETA SE COMPORTA -->  
+<script>
+(function () {
+  var btn = document.getElementById('toTop');
+  if (!btn) return;
+  var timer, ultimoY = window.scrollY;
+
+  window.addEventListener('scroll', function () {
+    var y = window.scrollY;
+    if (y > ultimoY && y > 300) btn.classList.add('show');      // descendo
+    else if (y <= 300) btn.classList.remove('show');            // perto do topo
+
+    ultimoY = y;
+    clearTimeout(timer);
+    timer = setTimeout(function () {                            // parou de rolar
+      if (!btn.matches(':hover, :focus')) btn.classList.remove('show');
+    }, 2000);
+  }, { passive: true });
+
+  btn.addEventListener('click', function () {
+    var reduz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduz ? 'auto' : 'smooth' });
+    btn.blur();
+  });
+})();
+</script>
+  
 </body>
 </html>
