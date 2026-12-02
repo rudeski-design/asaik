@@ -55,8 +55,14 @@
 
     var ct = D.contato;
     if (ct) {
+      /* WhatsApp: mantém só os dígitos e garante o DDI 55 quando faltar.
+         Aceita "79999899242" (11 dígitos) ou "5579999899242" (13 dígitos). */
       var w = String(ct.whatsapp || '').replace(/\D/g, '');
-      if (w) $('s-whats').href = 'https://wa.me/' + w;
+      if (w && (w.length === 10 || w.length === 11)) w = '55' + w;
+      if (w) {
+        var msgWhats = 'Olá! Entrei pelo site e gostaria de informações';
+        $('s-whats').href = 'https://wa.me/' + w + '?text=' + encodeURIComponent(msgWhats);
+      }
       if (ct.instagram) { var ig = $('s-insta'); var u = ct.instagram.replace(/^@/, ''); ig.href = 'https://instagram.com/' + encodeURIComponent(u); ig.textContent = 'Instagram @' + u; }
       if (ct.endereco) {
         var mapa = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(ct.endereco);
