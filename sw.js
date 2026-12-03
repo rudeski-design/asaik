@@ -1,31 +1,58 @@
-const CACHE = 'asaik-v3';
+const CACHE = 'asaik-v4';
 const ASSETS = [
-  '/', '/index.html', '/manifest.webmanifest', '/js/config.js', '/js/site.js',
-  '/assets/logo.png', '/icons/icon-192.png', '/icons/icon-512.png',
-  '/icons/icon-maskable-512.png', '/icons/apple-touch-icon.png'
+  '/',
+  '/index.html',
+  '/manifest.webmanifest',
+  '/js/config.js',
+  '/js/site.js',
+  '/assets/logo.png',
+  '/icons/icon-192.png',
+  '/icons/icon-512.png',
+  '/icons/icon-maskable-512.png',
+  '/icons/apple-touch-icon.png'
 ];
 
-self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => Promise.allSettled(ASSETS.map((a) => c.add(a)))));
-  self.skipWaiting();
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE)
+      .then((cache) => Promise.allSettled(ASSETS.map((asset) => cache.add(asset))))
+      .then(() => self.skipWaiting())
+  );
 });
 
-self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))));
-  self.clients.claim();
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(
+        keys.filter((key) => key !== CACHE).map((key) => caches.delete(key))
+      ))
+      .then(() => self.clients.claim())
+  );
 });
 
-self.addEventListener('fetch', (e) => {
-  const url = new URL(e.request.url);
-  // Só arquivos do próprio site; painel e Supabase nunca vão para o cache
-  if (e.request.method !== 'GET' || url.origin !== location.origin || url.pathname.startsWith('/painel')) return;
+self.addEventListener('fetch', (event) => {
+  const { request } = event;
 
-  e.respondWith(
-    fetch(e.request)
-      .then((res) => {
-        if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)); }
-        return res;
+  // Só GET do próprio site; o painel administrativo e o Supabase nunca passam pelo cache
+  if (request.method !== 'GET') return;
+
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+  if (url.pathname.startsWith('/painel')) return;
+
+  event.respondWith(
+    fetch(request)
+      .then((response) => {
+        if (response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE).then((cache) => cache.put(request, copy));
+        }
+        return response;
       })
-      .catch(() => caches.match(e.request).then((r) => r || caches.match('/')))
+      .catch(() =>
+        caches.match(request).then((cached) =>
+          cached || caches.match('/') || Response.error()
+        )
+      )
   );
 });
