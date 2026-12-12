@@ -250,6 +250,33 @@
 .brand img { height: 36px; width: auto; }
 @media (max-width: 380px) { .brand img { height: 30px; } }
 
+/* ===== Ajustes finais: H1 de depoimentos igual ao H1 do topo ===== */
+#depoimentos .dep-h1 {
+  font-family: Montserrat, serif;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.0;
+  font-size: clamp(2rem, 6vw, 3.4rem);
+  margin: 0 0 1.5rem;
+  color: var(--ink);
+}
+@media (min-width: 861px) {
+  #depoimentos .dep-h1 { font-size: 2.8rem; }
+}
+
+/* ===== Menu mobile: itens menores ===== */
+@media (max-width: 860px) {
+  #mobileMenu a {
+    font-size: 1.05rem;
+    padding: .75rem 0;
+    gap: .75rem;
+  }
+  #mobileMenu a .icon {
+    width: 20px;
+    height: 20px;
+  }
+  #mobileMenu nav { padding: 1.25rem 1.5rem; }
+}
 
   
 </style>
