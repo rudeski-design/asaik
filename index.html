@@ -530,23 +530,37 @@
   var next = document.getElementById('car-next');
   var dots = document.getElementById('car-dots');
 
-  function passo() { return itens.length > 1 ? itens[1].offsetLeft - itens[0].offsetLeft : itens[0].offsetWidth; }
-  function visiveis() { return Math.max(1, Math.round(trilha.clientWidth / passo())); }
-  function posicao() { return Math.round(trilha.scrollLeft / passo()); }
+  function passo() {
+    if (itens.length < 2) return itens[0] ? itens[0].offsetWidth : 0;
+    return itens[1].offsetLeft - itens[0].offsetLeft;
+  }
+  function visiveis() {
+    var p = passo();
+    return p > 0 ? Math.max(1, Math.round(trilha.clientWidth / p)) : 1;
+  }
+  function posicao() {
+    var p = passo();
+    return p > 0 ? Math.round(trilha.scrollLeft / p) : 0;
+  }
   function ir(p) {
-    var max = itens.length - visiveis();
+    var step = passo();
+    if (!step) return;
+    var max = Math.max(0, itens.length - visiveis());
     p = Math.max(0, Math.min(p, max));
-    trilha.scrollTo({ left: p * passo(), behavior: 'smooth' });
+    trilha.scrollTo({ left: p * step, behavior: 'smooth' });
   }
   function atualizar() {
-    var p = posicao(), ds = dots.children, max = ds.length - 1;
-    for (var i = 0; i < ds.length; i++) ds[i].classList.toggle('on', i === Math.min(p, max));
+    var ds = dots.children, p = posicao(), max = ds.length - 1;
+    for (var i = 0; i < ds.length; i++) {
+      ds[i].classList.toggle('on', i === Math.min(p, max));
+    }
     prev.disabled = trilha.scrollLeft <= 4;
     next.disabled = trilha.scrollLeft >= trilha.scrollWidth - trilha.clientWidth - 4;
   }
   function montar() {
+    if (!passo()) return; /* seção oculta: espera ficar visível */
     dots.innerHTML = '';
-    var n = itens.length - visiveis() + 1;
+    var n = Math.max(1, itens.length - visiveis() + 1);
     for (var i = 0; i < n; i++) {
       var b = document.createElement('button');
       b.type = 'button';
@@ -557,13 +571,21 @@
     }
     atualizar();
   }
+
   prev.addEventListener('click', function () { ir(posicao() - 1); });
   next.addEventListener('click', function () { ir(posicao() + 1); });
   trilha.addEventListener('scroll', atualizar, { passive: true });
   window.addEventListener('resize', montar);
+
+  /* Recalcula quando a seção passa de oculta para visível (ex.: ao abrir a página no desktop) */
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(montar).observe(trilha);
+  }
+  window.addEventListener('load', montar);
   montar();
 })();
 </script>
+
 
     <section id="sobre" style="background:#fff;">
       <div class="wrap">
