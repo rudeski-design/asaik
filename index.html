@@ -149,11 +149,17 @@
 } */
 
 /* Desktop: aplica só em telas largas */
+/* Quebra do título: visível só no desktop (a partir de 861px) */
 @media (min-width: 861px) {
   .hero h1 { font-size: 2.8rem; }
   .quebra-desk { display: inline; }
 }
-.quebra-desk { display: none; }  
+
+/* Celular e tablet: a quebra fica oculta */
+@media (max-width: 860px) {
+  .quebra-desk { display: none; }
+}
+ 
 
 #main {
   min-height: 100vh;
