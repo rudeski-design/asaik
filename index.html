@@ -368,6 +368,29 @@
   }
 }
  
+/* ===== Botões do início: mesmo tamanho e mesma linha ===== */
+#inicio .wrap > div:has(> .btn) {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 1rem;
+}
+#inicio .wrap > div > .btn {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 240px;
+  box-sizing: border-box;
+  text-align: center;
+  white-space: nowrap;
+  padding: 0.85rem 1rem;
+}
+@media (max-width: 380px) {
+  #inicio .wrap > div > .btn {
+    padding: 0.75rem 0.5rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+  }
+}
+
   
 </style>
 
