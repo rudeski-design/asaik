@@ -350,6 +350,24 @@
   #aikido .aikido-h1 { font-size: 2rem; }
 }
 
+ /* ===== H1 em destaque: maiores e em negrito ===== */
+#inicio h1[data-k="inicio.titulo"],
+#depoimentos .dep-h1,
+#sobre .sobre-h1,
+#aikido .aikido-h1 {
+  font-size: clamp(1.7rem, 5vw, 2.3rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+@media (min-width: 861px) {
+  #inicio h1[data-k="inicio.titulo"],
+  #depoimentos .dep-h1,
+  #sobre .sobre-h1,
+  #aikido .aikido-h1 {
+    font-size: 2.6rem;
+  }
+}
+ 
   
 </style>
 
