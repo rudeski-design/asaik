@@ -21,6 +21,21 @@
     itens.forEach(function (it) { sel.appendChild(el('option', { value: it }, it)); });
   }
 
+  /* Título com quebra: aceita \n ou | como separador.
+     No desktop, a quebra aparece (classe quebra-desk). No celular, o <br> fica oculto e o espaço mantém o texto corrido. */
+  function preencherTitulo(n, v) {
+    var partes = v.split(/\r?\n|\|/).map(function (s) { return s.trim(); }).filter(Boolean);
+    if (partes.length < 2) { n.textContent = v; return; }
+    n.innerHTML = '';
+    partes.forEach(function (parte, i) {
+      if (i > 0) {
+        n.appendChild(document.createTextNode(' '));
+        n.appendChild(el('br', { class: 'quebra-desk' }));
+      }
+      n.appendChild(document.createTextNode(parte));
+    });
+  }
+
   /* ===== Conteúdo do site ===== */
   async function carregar() {
     var r = await sb.from('site_conteudo').select('dados').eq('id', 'site').maybeSingle();
@@ -29,7 +44,9 @@
 
     document.querySelectorAll('[data-k]').forEach(function (n) {
       var v = get(D, n.getAttribute('data-k'));
-      if (typeof v === 'string' && v.trim()) n.textContent = v;
+      if (typeof v !== 'string' || !v.trim()) return;
+      if (n.getAttribute('data-k') === 'inicio.titulo') preencherTitulo(n, v);
+      else n.textContent = v;
     });
 
     if (D.aulas && Array.isArray(D.aulas.linhas)) {
