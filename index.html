@@ -391,6 +391,62 @@
   }
 }
 
+/* ===== Ajuste final: títulos e botões do início menores ===== */
+#inicio h1[data-k="inicio.titulo"],
+#depoimentos .dep-h1,
+#sobre .sobre-h1,
+#aikido .aikido-h1 {
+  font-size: clamp(1.4rem, 4vw, 1.8rem);
+  line-height: 1.2;
+}
+@media (min-width: 861px) {
+  #inicio h1[data-k="inicio.titulo"],
+  #depoimentos .dep-h1,
+  #sobre .sobre-h1,
+  #aikido .aikido-h1 {
+    font-size: 2rem;
+  }
+}
+
+/* Botões Quero conhecer e Ver eventos */
+#inicio .wrap > div:has(> .btn) {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: .6rem;
+  width: 100%;
+  max-width: 400px;
+}
+#inicio .wrap > div > .btn {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 190px;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  white-space: nowrap;
+  padding: .7rem .5rem;
+  font-size: .78rem;
+  letter-spacing: .05em;
+  line-height: 1.2;
+}
+@media (max-width: 720px) {
+  #inicio .wrap > div > .btn {
+    padding: .65rem .3rem;
+    font-size: .72rem;
+    letter-spacing: .03em;
+  }
+}
+@media (max-width: 380px) {
+  #inicio .wrap > div > .btn {
+    padding: .6rem .25rem;
+    font-size: .66rem;
+    letter-spacing: .02em;
+  }
+}
+
+  
   
 </style>
 
