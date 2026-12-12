@@ -225,6 +225,33 @@
   html { scroll-behavior: auto; }
   .to-top, .faq summary::after { transition: none; }
 }
+
+/* ===== Depoimentos: título, espaçamentos e carrossel ===== */
+#depoimentos { padding-bottom: 2.5rem; }
+@media (max-width: 720px) { #depoimentos { padding-bottom: 2rem; } }
+#depoimentos .dep-h1 { font-family: Montserrat, serif; font-weight: 400; font-size: clamp(1.4rem, 4vw, 2rem); line-height: 1.25; margin: 0 0 1.5rem; color: var(--ink); }
+#depoimentos .section-head h2 { font-size: clamp(1.1rem, 2.6vw, 1.35rem); }
+
+.car-trilha { position: relative; display: flex; gap: 1.5rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
+.car-trilha::-webkit-scrollbar { display: none; }
+.car-item { flex: 0 0 100%; scroll-snap-align: start; box-sizing: border-box; margin: 0; }
+@media (min-width: 720px) { .car-item { flex-basis: calc((100% - 1.5rem) / 2); } }
+
+.car-controles { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: .75rem; }
+.car-btn { width: 44px; height: 44px; border: 1px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; display: grid; place-items: center; padding: 0; }
+.car-btn svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.car-btn:hover:not(:disabled), .car-btn:focus-visible { background: var(--ink); color: var(--paper); }
+.car-btn:disabled { opacity: .35; cursor: default; }
+.car-dots { display: flex; gap: .5rem; }
+.car-dot { width: 10px; height: 10px; padding: 0; border: 0; background: var(--stone); cursor: pointer; }
+.car-dot.on { background: var(--vermilion); }
+
+/* ===== Logo do cabeçalho ===== */
+.brand img { height: 36px; width: auto; }
+@media (max-width: 380px) { .brand img { height: 30px; } }
+
+
+  
 </style>
 
 <script type="application/ld+json">
@@ -332,38 +359,94 @@
     <!-- DEPOIMENTOS -->
     <section id="depoimentos">
       <div class="wrap">
-       <div class="section-head">
-         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--vermilion);"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8"/><path d="M8 12h5"/></svg>
-         <h2>Depoimentos</h2>
-       </div>
-       <div class="divider"></div>
+        <h1 class="dep-h1">Aqui, experiências são compartilhadas e isso é muito importante para nós</h1>
+        <div class="section-head">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--vermilion);"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8"/><path d="M8 12h5"/></svg>
+          <h2>Depoimentos</h2>
+        </div>
+        <div class="divider"></div>
 
+        <div class="car" aria-label="Depoimentos">
+          <div class="car-trilha" id="car-trilha">
+            <figure class="card car-item" style="background:#fff;">
+              <blockquote style="margin:0; color: var(--muted); line-height:1.8;">
+                <p style="margin:0;">Ao praticar Aikido, tornei-me uma pessoa mais centrada e com um autocontrole mais eficiente. Além disso, essa arte marcial oferece diversos benefícios ao condicionamento físico, por ser uma atividade aeróbica intensa que trabalha o corpo como um todo.</p>
+              </blockquote>
+              <figcaption style="margin-top: 1rem; font-weight: 700; color: var(--ink);">Renato Machado</figcaption>
+            </figure>
 
+            <figure class="card car-item" style="background:#fff;">
+              <blockquote style="margin:0; color: var(--muted); line-height:1.8;">
+                <p style="margin:0;">Encontrei-me no Aikido por causa de sua filosofia cativante da “não violência”. Era exatamente o que eu buscava: uma arte marcial com profundidade filosófica, capaz de ajudar-me a controlar meus instintos mais primitivos de agressividade.</p>
+              </blockquote>
+              <figcaption style="margin-top: 1rem; font-weight: 700; color: var(--ink);">Lívio Alexis</figcaption>
+            </figure>
 
-       <div class="grid-cards" style="grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap: 2rem;">
-         <figure class="card" style="margin:0; background:#fff;">
-           <blockquote style="margin:0; color: var(--muted); line-height:1.8;">
-             <p style="margin:0;">Ao praticar Aikido, tornei-me uma pessoa mais centrada e com um autocontrole mais eficiente. Além disso, essa arte marcial oferece diversos benefícios ao condicionamento físico, por ser uma atividade aeróbica intensa que trabalha o corpo como um todo.</p>
-           </blockquote>
-           <figcaption style="margin-top: 1rem; font-weight: 700; color: var(--ink);">Renato Machado</figcaption>
-         </figure>
+            <figure class="card car-item" style="background:#fff;">
+              <blockquote style="margin:0; color: var(--muted); line-height:1.8;">
+                <p style="margin:0;">Sinto o corpo revigorado e a mente mais calma, o que me proporciona uma agradável sensação de bem-estar ao final de cada treino.</p>
+              </blockquote>
+              <figcaption style="margin-top: 1rem; font-weight: 700; color: var(--ink);">Fernando Cabral</figcaption>
+            </figure>
+          </div>
+        </div>
 
-         <figure class="card" style="margin:0; background:#fff;">
-           <blockquote style="margin:0; color: var(--muted); line-height:1.8;">
-             <p style="margin:0;">Encontrei-me no Aikido por causa de sua filosofia cativante da “não violência”. Era exatamente o que eu buscava: uma arte marcial com profundidade filosófica, capaz de ajudar-me a controlar meus instintos mais primitivos de agressividade.</p>
-           </blockquote>
-           <figcaption style="margin-top: 1rem; font-weight: 700; color: var(--ink);">Lívio Alexis</figcaption>
-         </figure>
-
-         <figure class="card" style="margin:0; background:#fff;">
-           <blockquote style="margin:0; color: var(--muted); line-height:1.8;">
-             <p style="margin:0;">Sinto o corpo revigorado e a mente mais calma, o que me proporciona uma agradável sensação de bem-estar ao final de cada treino.</p>
-           </blockquote>
-           <figcaption style="margin-top: 1rem; font-weight: 700; color: var(--ink);">Fernando Cabral</figcaption>
-         </figure>
-       </div>
+        <div class="car-controles">
+          <button class="car-btn" id="car-prev" type="button" aria-label="Depoimento anterior">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+          </button>
+          <div class="car-dots" id="car-dots"></div>
+          <button class="car-btn" id="car-next" type="button" aria-label="Próximo depoimento">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+        </div>
       </div>
     </section>
+
+<script>
+(function () {
+  var trilha = document.getElementById('car-trilha');
+  if (!trilha) return;
+  var itens = trilha.children;
+  var prev = document.getElementById('car-prev');
+  var next = document.getElementById('car-next');
+  var dots = document.getElementById('car-dots');
+
+  function passo() { return itens.length > 1 ? itens[1].offsetLeft - itens[0].offsetLeft : itens[0].offsetWidth; }
+  function visiveis() { return Math.max(1, Math.round(trilha.clientWidth / passo())); }
+  function posicao() { return Math.round(trilha.scrollLeft / passo()); }
+  function ir(p) {
+    var max = itens.length - visiveis();
+    p = Math.max(0, Math.min(p, max));
+    trilha.scrollTo({ left: p * passo(), behavior: 'smooth' });
+  }
+  function atualizar() {
+    var p = posicao(), ds = dots.children, max = ds.length - 1;
+    for (var i = 0; i < ds.length; i++) ds[i].classList.toggle('on', i === Math.min(p, max));
+    prev.disabled = trilha.scrollLeft <= 4;
+    next.disabled = trilha.scrollLeft >= trilha.scrollWidth - trilha.clientWidth - 4;
+  }
+  function montar() {
+    dots.innerHTML = '';
+    var n = itens.length - visiveis() + 1;
+    for (var i = 0; i < n; i++) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'car-dot';
+      b.setAttribute('aria-label', 'Ir para depoimento ' + (i + 1));
+      b.addEventListener('click', (function (k) { return function () { ir(k); }; })(i));
+      dots.appendChild(b);
+    }
+    atualizar();
+  }
+  prev.addEventListener('click', function () { ir(posicao() - 1); });
+  next.addEventListener('click', function () { ir(posicao() + 1); });
+  trilha.addEventListener('scroll', atualizar, { passive: true });
+  window.addEventListener('resize', montar);
+  montar();
+})();
+</script>
+
 
     
     
