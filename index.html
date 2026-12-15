@@ -449,7 +449,7 @@
 .hero-logo { display: block; width: min(180px, 50vw); height: auto; margin: 0 auto 1.5rem; }
 
 /* ===== Palavras em negrito nos títulos ===== */
-.destaque { font-weight: 700; }
+.destaque { font-weight: 500; }
 
 /* ===== Subtítulo do FAQ (mesmo estilo do H1 de Sobre) ===== */
 .faq-subtitulo {
@@ -469,6 +469,13 @@
 @media (prefers-reduced-motion: reduce) {
   .js-reveal .reveal { opacity: 1; transform: none; transition: none; }
 }
+
+/* ===== Ícones dos cards: Equilíbrio, Respeito e Harmonia ===== */
+#aikido .grid-cards .card > svg.icon {
+  width: 56px;
+  height: 56px;
+}
+
 </style>
 
 <script type="application/ld+json">
@@ -555,9 +562,10 @@
   <div class="view" id="view-home">
     <section id="inicio" class="hero">
       <div class="wrap">
-        <span class="seal" aria-hidden="true"></span>
-
+        
         <img class="hero-logo" src="assets/logo.png" alt="Logotipo ASAIK">
+
+        <span class="seal" aria-hidden="true"></span>
 
         <!-- <h1 data-k="inicio.titulo"><span class="linha">Aikido em Aracaju:</span> <span class="linha">o caminho da harmonia no bairro Luzia</span></h1> -->
         <h1 data-k="inicio.titulo">Aikido em Aracaju:<br class="quebra-desk">o <strong class="destaque">caminho da harmonia</strong> no bairro Luzia</h1>
