@@ -477,18 +477,6 @@
 }
 
 
-<!-- 1) CSS: cole antes de </style> (ou dentro de um <style> antes de </head>) -->
-<style>
-#inicio { position: relative; overflow: hidden; }
-#inicio::before, #inicio::after { background-image: none !important; }
-.bambu-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 0;
-}
 </style>
 
 <script type="application/ld+json">
@@ -1222,127 +1210,7 @@
 })();
 </script>
 
-<!-- 2) JS: cole logo antes de </body> -->
-<script>
-(function () {
-  var secao = document.getElementById('inicio');
-  if (!secao) return;
 
-  // Remove qualquer imagem de fundo antiga da seção: a imagem deve aparecer só pelos pontos
-  secao.style.setProperty('background-image', 'none', 'important');
-
-  var TAMANHO = 12;      // espaçamento entre os pontos, em px CSS (menor = mais detalhe)
-  var DURACAO = 2600;    // duração da revelação, em ms (maior = mais lenta)
-  var OPACIDADE = 0.6;   // opacidade final da imagem
-
-  // Garante que o conteúdo fique acima do canvas
-  Array.prototype.forEach.call(secao.children, function (filho) {
-    if (getComputedStyle(filho).position === 'static') filho.style.position = 'relative';
-    filho.style.zIndex = '1';
-  });
-
-  var canvas = document.createElement('canvas');
-  canvas.className = 'bambu-canvas';
-  canvas.setAttribute('aria-hidden', 'true');
-  secao.insertBefore(canvas, secao.firstChild);
-  var ctx = canvas.getContext('2d');
-
-  var off = document.createElement('canvas');
-  var offCtx = off.getContext('2d');
-
-  var imagem = new Image();
-  var reduzir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var escala = 1, raio = 1, pontos = [], idx = 0, inicioT = null, terminou = false;
-
-  function medir() {
-    escala = Math.min(window.devicePixelRatio || 1, 2);
-    var r = secao.getBoundingClientRect();
-    canvas.width = off.width = Math.max(1, Math.round(r.width * escala));
-    canvas.height = off.height = Math.max(1, Math.round(r.height * escala));
-  }
-
-  // Desenha a imagem cobrindo toda a seção (equivale a object-fit: cover)
-  function desenharImagemCobrindo() {
-    var cw = off.width, ch = off.height;
-    var s = Math.max(cw / imagem.naturalWidth, ch / imagem.naturalHeight);
-    var w = imagem.naturalWidth * s, h = imagem.naturalHeight * s;
-    offCtx.drawImage(imagem, (cw - w) / 2, (ch - h) / 2, w, h);
-  }
-
-  // Pontos organizados em linhas; as linhas de baixo são reveladas primeiro
-  function prepararPontos() {
-    pontos = [];
-    var passo = TAMANHO * escala;
-    var raioPonto = passo / 2;
-    raio = raioPonto;
-    var linhas = Math.ceil(canvas.height / passo);
-    for (var l = 0; l < linhas; l++) {
-      var y = canvas.height - (l + 0.5) * passo;   // linha 0 é a de baixo
-      var t = linhas > 1 ? l / (linhas - 1) : 0;   // 0 = embaixo, 1 = em cima
-      for (var x = passo / 2; x < canvas.width + passo; x += passo) {
-        pontos.push({ x: x, y: y, t: Math.min(1, t + Math.random() * 0.05) });
-      }
-    }
-    pontos.sort(function (a, b) { return a.t - b.t; });
-  }
-
-  function desenharPonto(p) {
-    ctx.save();
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, raio, 0, Math.PI * 2);
-    ctx.clip();
-    ctx.globalAlpha = OPACIDADE;
-    ctx.drawImage(off, p.x - raio, p.y - raio, raio * 2, raio * 2,
-                       p.x - raio, p.y - raio, raio * 2, raio * 2);
-    ctx.restore();
-  }
-
-  function finalizar() {
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.globalAlpha = OPACIDADE;
-    ctx.drawImage(off, 0, 0);
-    ctx.globalAlpha = 1;
-    terminou = true;
-  }
-
-  function quadro(agora) {
-    if (terminou) return;
-    if (inicioT === null) inicioT = agora;
-    var progresso = Math.min((agora - inicioT) / DURACAO, 1);
-    while (idx < pontos.length && pontos[idx].t <= progresso) {
-      desenharPonto(pontos[idx]);
-      idx++;
-    }
-    if (progresso < 1) requestAnimationFrame(quadro);
-    else finalizar();
-  }
-
-  function iniciar() {
-    medir();
-    desenharImagemCobrindo();
-    if (reduzir) { finalizar(); return; }
-    prepararPontos();
-    requestAnimationFrame(quadro);
-  }
-
-  // Ao redimensionar, não reinicia: mostra a imagem completa
-  var redim;
-  window.addEventListener('resize', function () {
-    clearTimeout(redim);
-    redim = setTimeout(function () {
-      if (!imagem.naturalWidth) return;
-      terminou = true;
-      medir();
-      desenharImagemCobrindo();
-      finalizar();
-    }, 200);
-  });
-
-  imagem.onload = iniciar;
-  imagem.src = 'images/bambu.webp';
-})();
-</script>
 
   
 </body>
