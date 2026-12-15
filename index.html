@@ -476,6 +476,39 @@
   height: 56px;
 }
 
+
+/* ===== Início: pontos revelados de baixo para cima com a imagem bambu ===== */
+#inicio {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+#inicio::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("images/bambu.webp") center / cover no-repeat;
+  opacity: 0.3;
+  /* Transforma a imagem em pontos */
+  -webkit-mask-image: radial-gradient(circle closest-side, #000 60%, transparent 65%);
+  mask-image: radial-gradient(circle closest-side, #000 60%, transparent 65%);
+  -webkit-mask-size: 12px 12px;
+  mask-size: 12px 12px;
+  pointer-events: none;
+  /* Começa escondida e revela de baixo para cima */
+  clip-path: inset(0 0 100% 0);
+  animation: revelarPontos 2.2s ease-out forwards;
+}
+@keyframes revelarPontos {
+  to { clip-path: inset(0 0 0 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #inicio::before { animation: none; clip-path: none; }
+}
+
+
+  
 </style>
 
 <script type="application/ld+json">
