@@ -480,6 +480,7 @@
 <!-- 1) CSS: cole antes de </style> (ou dentro de um <style> antes de </head>) -->
 <style>
 #inicio { position: relative; overflow: hidden; }
+#inicio::before, #inicio::after { background-image: none !important; }
 .bambu-canvas {
   position: absolute;
   inset: 0;
@@ -1227,12 +1228,14 @@
   var secao = document.getElementById('inicio');
   if (!secao) return;
 
-  var TAMANHO = 12;      // espaçamento entre centros dos pontos, em px CSS
-  var DURACAO = 2600;    // duração da revelação, em ms
-  var OPACIDADE = 0.6;   // opacidade final da imagem (antes era 0.3)
+  // Remove qualquer imagem de fundo antiga da seção: a imagem deve aparecer só pelos pontos
+  secao.style.setProperty('background-image', 'none', 'important');
 
-  // Garante que o conteúdo fique acima do canvas, sem depender de outras regras
-  if (getComputedStyle(secao).position === 'static') secao.style.position = 'relative';
+  var TAMANHO = 12;      // espaçamento entre os pontos, em px CSS (menor = mais detalhe)
+  var DURACAO = 2600;    // duração da revelação, em ms (maior = mais lenta)
+  var OPACIDADE = 0.6;   // opacidade final da imagem
+
+  // Garante que o conteúdo fique acima do canvas
   Array.prototype.forEach.call(secao.children, function (filho) {
     if (getComputedStyle(filho).position === 'static') filho.style.position = 'relative';
     filho.style.zIndex = '1';
@@ -1258,7 +1261,7 @@
     canvas.height = off.height = Math.max(1, Math.round(r.height * escala));
   }
 
-  // Desenha a imagem no tamanho da seção, cobrindo tudo (estilo object-fit: cover)
+  // Desenha a imagem cobrindo toda a seção (equivale a object-fit: cover)
   function desenharImagemCobrindo() {
     var cw = off.width, ch = off.height;
     var s = Math.max(cw / imagem.naturalWidth, ch / imagem.naturalHeight);
@@ -1266,10 +1269,12 @@
     offCtx.drawImage(imagem, (cw - w) / 2, (ch - h) / 2, w, h);
   }
 
+  // Pontos organizados em linhas; as linhas de baixo são reveladas primeiro
   function prepararPontos() {
     pontos = [];
     var passo = TAMANHO * escala;
-    raio = passo / 2;                              // círculos encostados, sem buracos grandes
+    var raioPonto = passo / 2;
+    raio = raioPonto;
     var linhas = Math.ceil(canvas.height / passo);
     for (var l = 0; l < linhas; l++) {
       var y = canvas.height - (l + 0.5) * passo;   // linha 0 é a de baixo
