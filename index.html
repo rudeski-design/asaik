@@ -149,7 +149,6 @@
 } */
 
 /* Desktop: aplica só em telas largas */
-/* Quebra do título: visível só no desktop (a partir de 861px) */
 @media (min-width: 861px) {
   .hero h1 { font-size: 2.8rem; }
   .quebra-desk { display: inline; }
@@ -247,8 +246,8 @@
 .car-dot.on { background: var(--vermilion); }
 
 /* ===== Logo do cabeçalho ===== */
-.brand img { height: 36px; width: auto; }
-@media (max-width: 380px) { .brand img { height: 30px; } }
+.brand img { height: 28px; width: auto; }
+@media (max-width: 380px) { .brand img { height: 24px; } }
 
 /* ===== Ajustes finais: H1 de depoimentos igual ao H1 do topo ===== */
 #depoimentos .dep-h1 {
@@ -446,8 +445,30 @@
   }
 }
 
-  
-  
+/* ===== Logo centralizada acima do título do início ===== */
+.hero-logo { display: block; width: min(180px, 50vw); height: auto; margin: 0 auto 1.5rem; }
+
+/* ===== Palavras em negrito nos títulos ===== */
+.destaque { font-weight: 700; }
+
+/* ===== Subtítulo do FAQ (mesmo estilo do H1 de Sobre) ===== */
+.faq-subtitulo {
+  font-family: Montserrat, serif;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  font-size: clamp(1.4rem, 4vw, 1.8rem);
+  margin: 0 0 1.5rem;
+  color: var(--ink);
+}
+@media (min-width: 861px) { .faq-subtitulo { font-size: 2rem; } }
+
+/* ===== Revelar elementos ao rolar a página ===== */
+.js-reveal .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s ease; }
+.js-reveal .reveal.is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .js-reveal .reveal { opacity: 1; transform: none; transition: none; }
+}
 </style>
 
 <script type="application/ld+json">
@@ -536,8 +557,10 @@
       <div class="wrap">
         <span class="seal" aria-hidden="true"></span>
 
+        <img class="hero-logo" src="assets/logo.png" alt="Logotipo ASAIK">
+
         <!-- <h1 data-k="inicio.titulo"><span class="linha">Aikido em Aracaju:</span> <span class="linha">o caminho da harmonia no bairro Luzia</span></h1> -->
-        <h1 data-k="inicio.titulo">Aikido em Aracaju:<br class="quebra-desk">o caminho da harmonia no bairro Luzia</h1>
+        <h1 data-k="inicio.titulo">Aikido em Aracaju:<br class="quebra-desk">o <strong class="destaque">caminho da harmonia</strong> no bairro Luzia</h1>
 
         <p data-k="inicio.texto" style="color: var(--muted); font-size: 1.05rem; line-height: 1.7; margin: 0 0 2rem; max-width: 640px;">A ASAIK, Associação Sergipana de Aikido, é um dojo de aikido, arte marcial japonesa, no bairro Luzia, em Aracaju. Reunimos praticantes e promovemos o trabalho, os valores e a agenda de eventos da arte no estado.</p>
         
@@ -560,7 +583,7 @@
           <h2>Depoimentos</h2>
        </div>
        <div class="divider"></div>
-       <h1 class="dep-h1">AQUI, EXPERIÊNCIAS SÃO COMPARTILHADAS E ISSO É MUITO IMPORTANTE PARA NÓS</h1>
+       <h1 class="dep-h1">AQUI, EXPERIÊNCIAS SÃO <strong class="destaque">COMPARTILHADAS</strong> E ISSO É MUITO IMPORTANTE PARA NÓS</h1>
 
 
         <div class="car" aria-label="Depoimentos">
@@ -665,8 +688,7 @@
 })();
 </script>
 
-
-    <section id="sobre" style="background:#fff;">
+<section id="sobre" style="background:#fff;">
       <div class="wrap">
 
         <figure style="text-align: center; margin: 0 0 2.5rem;">
@@ -680,7 +702,7 @@
         </div>
         <div class="divider"></div>
 
-        <h1 class="sobre-h1">ASAIK: PIONEIRA DO AIKIDO EM SERGIPE</h1>
+        <h1 class="sobre-h1">ASAIK: <strong class="destaque">PIONEIRA</strong> DO AIKIDO EM SERGIPE</h1>
 
         <div class="grid-cards" style="grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap: 2.5rem;">
           <p data-k="sobre.p1" style="line-height:1.8; color: var(--muted); margin:0;">A Associação Sergipana de Aikido, ASAIK, dedica-se a difundir o Aikido no estado de Sergipe, preservando os fundamentos técnicos e filosóficos da arte.</p>
@@ -699,7 +721,7 @@
         </div>
         <div class="divider"></div>
 
-        <h1 class="aikido-h1">O CAMINHO DA HARMONIA COM A ENERGIA VITAL</h1>
+        <h1 class="aikido-h1">O CAMINHO DA HARMONIA COM A <strong class="destaque">ENERGIA VITAL</strong></h1>
 
         <p data-k="aikido.texto" style="max-width: 720px; line-height: 1.8; color: var(--muted);">O Aikido é uma arte marcial japonesa que utiliza o movimento circular, o equilíbrio e o aproveitamento da força do oponente. Não há competição: o objetivo é a construção do autocontrole e da harmonia.</p>
         <div class="grid-cards" style="margin-top: 2.5rem;">
@@ -776,6 +798,8 @@
           <h2 id="faq-titulo">Perguntas frequentes</h2>
         </div>
         <div class="divider"></div>
+
+        <h2 class="faq-subtitulo">TIRE SUAS <strong class="destaque">DÚVIDAS</strong> SOBRE O TREINO</h2>
 
         <div class="faq-wrap">
           
@@ -897,6 +921,7 @@
           <h2>Legado</h2>
         </div>
         <div class="divider"></div>
+
         <p data-k="fundador.legado" style="max-width:720px; line-height:1.8; color:var(--muted);">O legado de O-Sensei está na prática diária de milhares de praticantes ao redor do mundo. Na ASAIK, cada treino busca manter viva essa visão de harmonia, respeito e cuidado com o próximo.</p>
         <div style="margin-top:2rem;"><a class="btn" href="#aikido">Conhecer o Aikido</a></div>
       </div>
@@ -1105,6 +1130,7 @@
       };
       reader.readAsDataURL(f);
     });
+
     document.getElementById('matriculaForm').addEventListener('reset', function () {
       setTimeout(function () { syncDan(); fotoPrev.textContent = 'Sem foto'; }, 0);
     });
@@ -1145,6 +1171,30 @@
     var reduz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.scrollTo({ top: 0, behavior: reduz ? 'auto' : 'smooth' });
     btn.blur();
+  });
+})();
+</script>
+
+<!-- Revelar elementos ao rolar a página -->
+<script>
+(function () {
+  var reduzir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduzir || !('IntersectionObserver' in window)) return;
+
+  document.documentElement.classList.add('js-reveal');
+
+  var observador = new IntersectionObserver(function (entradas, obs) {
+    entradas.forEach(function (e) {
+      if (e.isIntersecting) {
+        e.target.classList.add('is-visible');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('section .wrap > *').forEach(function (el) {
+    el.classList.add('reveal');
+    observador.observe(el);
   });
 })();
 </script>
