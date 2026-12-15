@@ -59,7 +59,9 @@
     partes.forEach(function (parte, i) {
       if (i > 0) {
         n.appendChild(document.createTextNode(' '));
-        n.appendChild(el('br', { class: 'quebra-desk' }));
+        /*n.appendChild(el('br', { class: 'quebra-desk' }));*/
+        n.appendChild(el('br'));
+
       }
       trechos(parte, destaques).forEach(function (s) {
         if (s.b) n.appendChild(el('strong', { class: 'destaque' }, s.t));
