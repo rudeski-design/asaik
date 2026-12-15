@@ -480,9 +480,14 @@
 <!-- 1) CSS: cole antes de </style> (ou dentro de um <style> antes de </head>) -->
 <style>
 #inicio { position: relative; overflow: hidden; }
-#inicio > *:not(.bambu-canvas) { position: relative; z-index: 1; }
-.bambu-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
-  
+.bambu-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
 </style>
 
 <script type="application/ld+json">
@@ -1222,9 +1227,16 @@
   var secao = document.getElementById('inicio');
   if (!secao) return;
 
-  var TAMANHO = 7;       // espaçamento entre pontos, em px CSS
-  var DURACAO = 2200;    // duração da revelação, em ms
-  var OPACIDADE = 0.3;   // opacidade final da imagem
+  var TAMANHO = 12;      // espaçamento entre centros dos pontos, em px CSS
+  var DURACAO = 2600;    // duração da revelação, em ms
+  var OPACIDADE = 0.6;   // opacidade final da imagem (antes era 0.3)
+
+  // Garante que o conteúdo fique acima do canvas, sem depender de outras regras
+  if (getComputedStyle(secao).position === 'static') secao.style.position = 'relative';
+  Array.prototype.forEach.call(secao.children, function (filho) {
+    if (getComputedStyle(filho).position === 'static') filho.style.position = 'relative';
+    filho.style.zIndex = '1';
+  });
 
   var canvas = document.createElement('canvas');
   canvas.className = 'bambu-canvas';
@@ -1246,6 +1258,7 @@
     canvas.height = off.height = Math.max(1, Math.round(r.height * escala));
   }
 
+  // Desenha a imagem no tamanho da seção, cobrindo tudo (estilo object-fit: cover)
   function desenharImagemCobrindo() {
     var cw = off.width, ch = off.height;
     var s = Math.max(cw / imagem.naturalWidth, ch / imagem.naturalHeight);
@@ -1256,13 +1269,13 @@
   function prepararPontos() {
     pontos = [];
     var passo = TAMANHO * escala;
-    raio = passo / 2 * 0.9;
+    raio = passo / 2;                              // círculos encostados, sem buracos grandes
     var linhas = Math.ceil(canvas.height / passo);
     for (var l = 0; l < linhas; l++) {
-      var y = canvas.height - (l + 0.5) * passo;   // l = 0 é a linha de baixo
+      var y = canvas.height - (l + 0.5) * passo;   // linha 0 é a de baixo
       var t = linhas > 1 ? l / (linhas - 1) : 0;   // 0 = embaixo, 1 = em cima
-      for (var x = passo / 2; x < canvas.width; x += passo) {
-        pontos.push({ x: x, y: y, t: Math.min(1, t + Math.random() * 0.06) });
+      for (var x = passo / 2; x < canvas.width + passo; x += passo) {
+        pontos.push({ x: x, y: y, t: Math.min(1, t + Math.random() * 0.05) });
       }
     }
     pontos.sort(function (a, b) { return a.t - b.t; });
@@ -1308,7 +1321,7 @@
     requestAnimationFrame(quadro);
   }
 
-  // Redimensionar não reinicia a animação: ao mudar a tela, mostra a imagem completa.
+  // Ao redimensionar, não reinicia: mostra a imagem completa
   var redim;
   window.addEventListener('resize', function () {
     clearTimeout(redim);
