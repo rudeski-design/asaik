@@ -476,7 +476,16 @@
   height: 56px;
 }
 
-
+<!-- ===== 1) CSS: cole logo antes do </style> ===== -->
+/* ===== Início: revelação da imagem em pontos ===== */
+#inicio { position: relative; overflow: hidden; }
+#inicio .bambu-canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  z-index: 0; pointer-events: none;
+}
+#inicio .bambu-canvas.done { opacity: .3; }
+#inicio > .wrap { position: relative; z-index: 1; }
+  
 </style>
 
 <script type="application/ld+json">
@@ -566,6 +575,7 @@
         
         <img class="hero-logo" src="assets/logo.png" alt="Logotipo ASAIK">
 
+        <canvas class="bambu-canvas" id="bambuCanvas" aria-hidden="true"></canvas>
         <span class="seal" aria-hidden="true"></span>
 
         <!-- <h1 data-k="inicio.titulo"><span class="linha">Aikido em Aracaju:</span> <span class="linha">o caminho da harmonia no bairro Luzia</span></h1> -->
@@ -1210,7 +1220,122 @@
 })();
 </script>
 
+<!-- ===== 3) JavaScript: cole logo antes do </body> ===== -->
+<script>
+(function () {
+  var section = document.getElementById('inicio');
+  var canvas = document.getElementById('bambuCanvas');
+  var main = document.getElementById('main');
+  if (!section || !canvas || !canvas.getContext) return;
 
+  var ctx = canvas.getContext('2d');
+  var img = new Image();
+  img.src = 'images/bambu.webp';
+
+  var CELL = 28;          // tamanho da grade de pontos (px)
+  var SPAN = 2000;        // tempo para a frente de pontos subir da base ao topo (ms)
+  var GROW = 400;         // tempo para cada ponto crescer (ms)
+  var W = 0, H = 0, fit = null, dots = [], started = false, finished = false;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function montarPontos() {
+    dots = [];
+    var r = CELL * 0.72; // raio maior que a metade da célula: sem falhas ao final
+    for (var y = CELL / 2; y < H + CELL; y += CELL) {
+      for (var x = CELL / 2; x < W + CELL; x += CELL) {
+        var ordem = 1 - (y / H);            // 0 na base, 1 no topo
+        var ordemBase = (H - y) / H;        // 0 no topo, 1 na base
+        dots.push({
+          x: x, y: y, r: r,
+          t: ordemBase * SPAN + Math.random() * 300
+        });
+      }
+    }
+  }
+
+  function calcularEncaixe() {
+    var iw = img.naturalWidth, ih = img.naturalHeight;
+    var s = Math.max(W / iw, H / ih); // "cover": preenche a seção toda
+    fit = { dx: (W - iw * s) / 2, dy: (H - ih * s) / 2, w: iw * s, h: ih * s };
+  }
+
+  function ajustar() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = section.clientWidth; H = section.clientHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    calcularEncaixe();
+    montarPontos();
+  }
+
+  function desenharFinal() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.drawImage(img, fit.dx, fit.dy, fit.w, fit.h);
+    canvas.classList.add('done');
+  }
+
+  function desenharEm(tempo) {
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < dots.length; i++) {
+      var d = dots[i];
+      var p = (tempo - d.t) / GROW;
+      if (p <= 0) continue;
+      if (p > 1) p = 1;
+      var raio = d.r * (1 - Math.pow(1 - p, 3)); // crescimento suave
+      if (raio < 0.5) continue;
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(d.x, d.y, raio, 0, Math.PI * 2);
+      ctx.clip();
+      ctx.drawImage(img, fit.dx, fit.dy, fit.w, fit.h);
+      ctx.restore();
+    }
+  }
+
+  function iniciar() {
+    if (started) return;
+    if (!img.complete || !img.naturalWidth) {
+      img.addEventListener('load', iniciar, { once: true });
+      return;
+    }
+    started = true;
+    ajustar();
+    if (reduce) { desenharFinal(); finished = true; return; }
+
+    var t0 = performance.now();
+    function quadro(agora) {
+      var tempo = agora - t0;
+      if (tempo < SPAN + GROW + 300) {
+        desenharEm(tempo);
+        requestAnimationFrame(quadro);
+      } else {
+        desenharFinal();
+        finished = true;
+      }
+    }
+    requestAnimationFrame(quadro);
+  }
+
+  // Inicia uma única vez, quando a página inicial entra (#main ganha a classe "show")
+  function aoEntrar() {
+    if (main && main.classList.contains('show')) return iniciar();
+    if (!main) return iniciar();
+    var observador = new MutationObserver(function () {
+      if (main.classList.contains('show')) { observador.disconnect(); iniciar(); }
+    });
+    observador.observe(main, { attributes: true, attributeFilter: ['class'] });
+  }
+
+  window.addEventListener('resize', function () {
+    if (!started) return;
+    ajustar();
+    if (finished) desenharFinal();
+  });
+
+  if (document.readyState === 'complete') aoEntrar();
+  else window.addEventListener('load', aoEntrar);
+})();
+</script>
 
   
 </body>
