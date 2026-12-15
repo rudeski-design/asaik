@@ -21,18 +21,50 @@
     itens.forEach(function (it) { sel.appendChild(el('option', { value: it }, it)); });
   }
 
-  /* Título com quebra: aceita \n ou | como separador.
-     No desktop, a quebra aparece (classe quebra-desk). No celular, o <br> fica oculto e o espaço mantém o texto corrido. */
-  function preencherTitulo(n, v) {
-    var partes = v.split(/\r?\n|\|/).map(function (s) { return s.trim(); }).filter(Boolean);
-    if (partes.length < 2) { n.textContent = v; return; }
-    n.innerHTML = '';
+  /* Divide o texto em trechos normais e em negrito.
+     1) Se o texto tiver **trecho**, usa essa marcação.
+     2) Senão, usa os trechos que já estavam em <strong> no HTML original. */
+  function trechos(texto, destaques) {
+    var out = [];
+    if (texto.indexOf('**') !== -1) {
+      texto.split('**').forEach(function (t, i) {
+        if (t) out.push({ t: t, b: i % 2 === 1 });
+      });
+      return out;
+    }
+    var pos = 0;
+    (destaques || []).forEach(function (d) {
+      var idx = texto.indexOf(d, pos);
+      if (idx < 0) return;
+      if (idx > pos) out.push({ t: texto.slice(pos, idx), b: false });
+      out.push({ t: d, b: true });
+      pos = idx + d.length;
+    });
+    if (pos < texto.length) out.push({ t: texto.slice(pos), b: false });
+    return out;
+  }
+
+  /* Preenche um elemento com segurança (sem innerHTML).
+     comQuebra: aceita \n ou | como separador de linha (usado no título do início). */
+  function preencherTexto(n, v, comQuebra) {
+    var destaques = Array.prototype.map.call(n.querySelectorAll('strong'), function (s) {
+      return s.textContent.trim();
+    }).filter(Boolean);
+
+    var partes = comQuebra
+      ? v.split(/\r?\n|\|/).map(function (s) { return s.trim(); }).filter(Boolean)
+      : [v];
+
+    n.textContent = '';
     partes.forEach(function (parte, i) {
       if (i > 0) {
         n.appendChild(document.createTextNode(' '));
         n.appendChild(el('br', { class: 'quebra-desk' }));
       }
-      n.appendChild(document.createTextNode(parte));
+      trechos(parte, destaques).forEach(function (s) {
+        if (s.b) n.appendChild(el('strong', { class: 'destaque' }, s.t));
+        else n.appendChild(document.createTextNode(s.t));
+      });
     });
   }
 
@@ -43,10 +75,11 @@
     if (r.error || !D || !Object.keys(D).length) return;
 
     document.querySelectorAll('[data-k]').forEach(function (n) {
-      var v = get(D, n.getAttribute('data-k'));
+      var chave = n.getAttribute('data-k');
+      var v = get(D, chave);
       if (typeof v !== 'string' || !v.trim()) return;
-      if (n.getAttribute('data-k') === 'inicio.titulo') preencherTitulo(n, v);
-      else n.textContent = v;
+      if (chave === 'inicio.titulo') preencherTexto(n, v, true);
+      else preencherTexto(n, v, false);
     });
 
     if (D.aulas && Array.isArray(D.aulas.linhas)) {
