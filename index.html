@@ -21,6 +21,10 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500&display=swap" rel="stylesheet">
+  
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
 
 <style>
@@ -476,6 +480,17 @@
   height: 56px;
 }
 
+/* TESTE: tipografia de destaque (apague este bloco para voltar ao original) */
+:root { --font-destaque: 'Shippori Mincho', 'Noto Serif JP', Georgia, serif; }
+
+.car-item blockquote,   /* depoimentos */
+#s-bio,                 /* biografia do fundador */
+#s-bio p {
+  font-family: var(--font-destaque);
+  font-weight: 400;
+  line-height: 1.8;
+}
+  
 </style>
 <script type="application/ld+json">
 {
