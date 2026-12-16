@@ -1210,5 +1210,81 @@
 })();
 </script>
 
+<!-- Cole logo antes do </body> do index.html -->
+<script>
+(function () {
+  // ===== Ajustes =====
+  var COLOR = '#b0231b';   // vermelho do botão
+  var DUR = 3200;          // duração da revelação (ms)
+  var HOLD = 600;          // tempo coberto antes de começar (ms)
+  var SPREAD = 0.16;       // tempo que cada ponto leva para sumir
+  var FROM_TOP = true;     // true: de cima p/ baixo | false: de baixo p/ cima
+  var ONCE_PER_SESSION = false; // true: não repete ao navegar entre páginas
+  // ===================
+
+  if (ONCE_PER_SESSION) {
+    try {
+      if (sessionStorage.getItem('intro-pontos')) return;
+      sessionStorage.setItem('intro-pontos', '1');
+    } catch (e) {}
+  }
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  var cv = document.createElement('canvas');
+  cv.setAttribute('aria-hidden', 'true');
+  cv.style.cssText = 'position:fixed;inset:0;z-index:9999;pointer-events:none;background:' + COLOR;
+  document.body.appendChild(cv);
+
+  var ctx = cv.getContext('2d');
+  var W, H, dpr, gap, R0, dots = [], t0 = performance.now();
+
+  function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
+  function smooth(x) { return x * x * (3 - 2 * x); }
+
+  function build() {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    cv.style.width = W + 'px'; cv.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    gap = W < 600 ? 10 : 13;
+    R0 = gap * 0.72;
+    dots = [];
+    for (var y = gap / 2; y < H + gap; y += gap) {
+      for (var x = gap / 2; x < W + gap; x += gap) {
+        var k = FROM_TOP ? y / H : 1 - y / H;
+        dots.push({ x: x, y: y, s: clamp(k, 0, 1) * (1 - SPREAD - 0.14) + Math.random() * 0.14 });
+      }
+    }
+  }
+
+  function frame(now) {
+    var p = (now - t0 - HOLD) / DUR;
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = COLOR;
+    ctx.beginPath();
+    for (var i = 0; i < dots.length; i++) {
+      var d = dots[i];
+      var lp = clamp((p - d.s) / SPREAD, 0, 1);
+      if (lp >= 1) continue;
+      var r = R0 * (1 - smooth(lp));
+      ctx.moveTo(d.x + r, d.y);
+      ctx.arc(d.x, d.y, r, 0, 6.283);
+    }
+    ctx.fill();
+    cv.style.background = 'transparent'; // os pontos já cobrem a tela
+
+    if (p < 1 + SPREAD) requestAnimationFrame(frame);
+    else cv.remove();
+  }
+
+  addEventListener('resize', function () { if (cv.isConnected) build(); });
+  build();
+  requestAnimationFrame(frame);
+})();
+</script>
+
+
+  
 </body>
 </html>
