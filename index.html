@@ -1058,6 +1058,9 @@
       showView('home');
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
       splash.classList.add('hide'); main.classList.add('show');
+
+      if (window.ASAIK_intro) window.ASAIK_intro();
+      
       setTimeout(function () { splash.style.display = 'none'; }, 1000);
     }
     document.getElementById('enterBtn').addEventListener('click', enter);
@@ -1210,29 +1213,24 @@
 })();
 </script>
 
-<!-- Cole logo antes do </body> do index.html -->
+<!-- Cole logo antes do </body> do index.html (pode ser antes do <script> que já existe lá) -->
 <script>
-(function () {
+window.ASAIK_intro = function () {
+  if (window.__asaikIntro) return;
+  window.__asaikIntro = true;
   // ===== Ajustes =====
   var COLOR = '#b0231b';   // vermelho do botão
   var DUR = 3200;          // duração da revelação (ms)
-  var HOLD = 600;          // tempo coberto antes de começar (ms)
+  var HOLD = 1000;         // espera o fade do splash terminar (ms)
   var SPREAD = 0.16;       // tempo que cada ponto leva para sumir
   var FROM_TOP = true;     // true: de cima p/ baixo | false: de baixo p/ cima
-  var ONCE_PER_SESSION = false; // true: não repete ao navegar entre páginas
   // ===================
 
-  if (ONCE_PER_SESSION) {
-    try {
-      if (sessionStorage.getItem('intro-pontos')) return;
-      sessionStorage.setItem('intro-pontos', '1');
-    } catch (e) {}
-  }
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   var cv = document.createElement('canvas');
   cv.setAttribute('aria-hidden', 'true');
-  cv.style.cssText = 'position:fixed;inset:0;z-index:9999;pointer-events:none;background:' + COLOR;
+  cv.style.cssText = 'position:fixed;inset:0;z-index:59;pointer-events:none;background:' + COLOR;
   document.body.appendChild(cv);
 
   var ctx = cv.getContext('2d');
@@ -1281,9 +1279,8 @@
   addEventListener('resize', function () { if (cv.isConnected) build(); });
   build();
   requestAnimationFrame(frame);
-})();
+};
 </script>
-
 
   
 </body>
