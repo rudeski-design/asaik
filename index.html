@@ -503,6 +503,38 @@
   line-height: 1.8;
 }
 
+/* ===== Foto do início com faixa por trás ===== */
+.hero-foto {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 720px);
+  margin: 3rem auto 0;
+}
+.hero-foto::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 50%;
+  width: 100vw;
+  height: 62%;
+  transform: translate(-50%, -50%);
+  background: var(--vermilion);
+}
+.hero-foto img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1200 / 630;
+  object-fit: cover;
+  border: 6px solid var(--paper);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .28);
+}
+@media (max-width: 720px) {
+  .hero-foto { width: 86%; margin-top: 2.5rem; }
+  .hero-foto img { border-width: 4px; }
+}
+
+  
   
 </style>
 <script type="application/ld+json">
@@ -635,7 +667,13 @@
           <a class="btn btn-solid" href="#contato" data-k="inicio.botaoPrincipal">Quero conhecer</a>
           <a class="btn" href="#eventos" data-k="inicio.botaoSecundario">Ver eventos</a>
         </div>
+      
+        <figure class="hero-foto">
+          <img src="images/foto-site.jpg" alt="Praticantes de aikido no dojo da ASAIK, em Aracaju" width="1200" height="630" loading="lazy" decoding="async">
+        </figure>
+
       </div>
+          
     </section>
 
    
